@@ -1232,10 +1232,10 @@ export const mockAdminApi: AdminApi = {
     return toAdmin(c);
   },
 
-  async listSubmissions({ status, kind }) {
+  async listSubmissions({ status, kind, category }) {
     await delay();
     const items = db.submissions
-      .filter((x) => x.status === status && (!kind || x.kind === kind))
+      .filter((x) => x.status === status && (!kind || x.kind === kind) && (!category || x.category === category))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .slice(0, 100)
       .map(toSubmission);

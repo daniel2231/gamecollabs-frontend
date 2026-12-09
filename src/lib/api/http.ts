@@ -16,6 +16,7 @@ import {
   matchResponseSchema,
   propertyDetailSchema,
   statsSchema,
+  type SubmissionKind,
   submissionSchema,
   taxonomyTermSchema,
   uploadedMediaSchema,
@@ -375,13 +376,14 @@ export function createHttpAdminApi(token: string): AdminApi {
           ...(rev ? { headers: { 'If-Match': String(rev) } } : {}),
         }),
       ),
-    listSubmissions: async ({ status, kind }) => {
+    listSubmissions: async ({ status, kind, category }) => {
       const sp = new URLSearchParams({ status, limit: '100' });
       if (kind) sp.set('kind', kind);
-      const body = await envelope<A.BeSubmission[], { counts?: Partial<Record<'tip' | 'correction', number>> }>(`/v1/admin/submissions?${sp}`, o());
+      if (category) sp.set('category', category);
+      const body = await envelope<A.BeSubmission[], { counts?: Partial<Record<SubmissionKind, number>> }>(`/v1/admin/submissions?${sp}`, o());
       if (!body) throw new ApiError(404, 'not_found');
       // 오류 제보 이전 백엔드는 kind를 몰라 걸러 주지 않는다
-      const items = z.array(submissionSchema).parse(body.data.map(A.toSubmission)).filter((s) => !kind || s.kind === kind);
+      const items = z.array(submissionSchema).parse(body.data.map(A.toSubmission)).filter((s) => (!kind || s.kind === kind) && (!category || s.category === category));
       return { items, counts: A.submissionCounts(items, body.meta?.counts) };
     },
     updateSubmission: async (id, status) =>

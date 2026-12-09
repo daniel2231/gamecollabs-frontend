@@ -19,7 +19,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[l
   const [{ counts }, followUps, submissions] = await Promise.all([
     admin.listQueue({ status: 'review' }),
     Promise.all([admin.listFollowUps('proposals'), admin.listFollowUps('applied').catch(() => [])]).then(([p, a]) => p.length + a.length, () => null),
-    admin.listSubmissions({ status: 'new' }).then((r) => r.counts.tip + r.counts.correction, () => null),
+    admin.listSubmissions({ status: 'new' }).then((r) => r.counts.tip + r.counts.correction + r.counts.feedback, () => null),
   ]);
 
   return (

@@ -17,6 +17,7 @@ import type {
   CompanyDetail,
   EntityKind,
   FeaturedProperty,
+  FeedbackCategory,
   FollowUpAction,
   FollowUpItem,
   FollowUpView,
@@ -130,7 +131,8 @@ export type EntityInput = {
   image?: AdminCover | null;
 };
 
-export type SubmissionFilter = { status: SubmissionStatus; kind?: SubmissionKind };
+/** category는 feedback만 거른다 */
+export type SubmissionFilter = { status: SubmissionStatus; kind?: SubmissionKind; category?: FeedbackCategory };
 export type SubmissionList = {
   items: Submission[];
   /** 종류별 미처리(new) 건수 */
