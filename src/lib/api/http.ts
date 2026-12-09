@@ -22,6 +22,7 @@ import {
   type CollabQuery,
   type EntityKind,
   type Locale,
+  type SubmissionKind,
 } from '@/schema';
 import * as A from './adapt';
 import { apiBaseUrl } from './config';
@@ -378,7 +379,7 @@ export function createHttpAdminApi(token: string): AdminApi {
     listSubmissions: async ({ status, kind }) => {
       const sp = new URLSearchParams({ status, limit: '100' });
       if (kind) sp.set('kind', kind);
-      const body = await envelope<A.BeSubmission[], { counts?: Partial<Record<'tip' | 'correction', number>> }>(`/v1/admin/submissions?${sp}`, o());
+      const body = await envelope<A.BeSubmission[], { counts?: Partial<Record<SubmissionKind, number>> }>(`/v1/admin/submissions?${sp}`, o());
       if (!body) throw new ApiError(404, 'not_found');
       // 오류 제보 이전 백엔드는 kind를 몰라 걸러 주지 않는다
       const items = z.array(submissionSchema).parse(body.data.map(A.toSubmission)).filter((s) => !kind || s.kind === kind);

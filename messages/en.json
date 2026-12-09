@@ -262,23 +262,28 @@
     "pageDescription": "Know a game × IP collab we haven’t listed yet? Send us the link and we’ll add it once we’ve checked the public sources.",
     "url": {
       "tip": "Source link",
-      "correction": "Supporting link"
+      "correction": "Supporting link",
+      "feedback": "Related link"
     },
     "urlHint": {
       "tip": "An official announcement, news article or official social post that confirms the collab",
-      "correction": "An official announcement or article that shows the correct information"
+      "correction": "An official announcement or article that shows the correct information",
+      "feedback": "A screenshot or related page address, if you have one"
     },
     "note": {
       "tip": "Note",
-      "correction": "What is wrong?"
+      "correction": "What is wrong?",
+      "feedback": "Message"
     },
     "noteHint": {
       "tip": "Anything the link doesn’t make clear, such as the game, IP or dates (up to 1000 characters)",
-      "correction": "Tell us which detail is wrong and what it should be (5–1000 characters)"
+      "correction": "Tell us which detail is wrong and what it should be (5–1000 characters)",
+      "feedback": "What were you doing and what happened, or what would you like to see? (5–1000 characters)"
     },
     "notePlaceholder": {
       "tip": "e.g. Korea server only, starts late October",
-      "correction": "e.g. The end date was announced as October 31."
+      "correction": "e.g. The end date was announced as October 31.",
+      "feedback": "e.g. On mobile, opening the filters scrolls the list back to the top."
     },
     "required": "(required)",
     "optional": "(optional)",
@@ -289,7 +294,8 @@
     "again": "Send another",
     "sent": {
       "tip": "Thanks! We’ll check the sources and add it.",
-      "correction": "Thanks! We’ll check it and fix the page."
+      "correction": "Thanks! We’ll check it and fix the page.",
+      "feedback": "Thanks for the feedback! We read every message."
     },
     "fieldError": {
       "required": "This field is required.",
@@ -303,7 +309,19 @@
       "bot_check": "The bot check failed. Please try again.",
       "not_found": "We couldn’t find this collab. Please reload the page.",
       "unknown": "We couldn’t send your report. Please try again shortly."
-    }
+    },
+    "feedbackOpen": "Send feedback",
+    "feedbackTitle": "Send feedback",
+    "feedbackDescription": "Tell us what was confusing or broken, or what you wish the site could do. We read every message.",
+    "feedbackPageTitle": "Send feedback",
+    "category": {
+      "label": "What kind of feedback?",
+      "bug": "Bug or problem",
+      "suggestion": "Suggestion",
+      "other": "Other"
+    },
+    "privacyFeedback": "We don’t ask for contact details. We record the page you sent this from and, if you’re signed in, your member account. To prevent abuse we only keep a hash of your IP address.",
+    "againFeedback": "Send more feedback"
   },
   "Stats": {
     "title": "Game collab statistics",
