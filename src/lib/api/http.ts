@@ -125,11 +125,29 @@ export function queryToParams(query: CollabQuery, locale: Locale): URLSearchPara
   return A.toListParams(query, locale);
 }
 
+/**
+ * 여러 방문자가 같은 주소로 다시 볼 목록인지: 필터 없음이나 필터 하나(홈, 랜딩 페이지, sitemap, RSS).
+ * 검색어·다음 페이지·작품/회사 고정·여러 필터 조합은 주소마다 따로 캐시되어 ISR 쓰기(Hobby 20만/월)만 늘리고
+ * 다시 읽히는 일이 드물어(대부분 크롤러) 캐시하지 않고 바로 백엔드에 묻는다
+ */
+export function isSharedListQuery(query: CollabQuery): boolean {
+  if (query.q || query.cursor || query.property || query.company) return false;
+  const filters =
+    (query.phase ? 1 : 0) +
+    (query.from || query.to ? 1 : 0) +
+    query.category.length +
+    query.partner_category.length +
+    query.region.length +
+    query.platform.length +
+    query.collab_type.length;
+  return filters <= 1;
+}
+
 export const httpPublicApi: PublicApi = {
   listCollabs: async (query, locale) => {
     const body = await envelope<A.BeCard[], { total: number; nextCursor: string | null }>(
       `/v1/collabs?${queryToParams(query, locale)}`,
-      { tags: ['collabs'] },
+      isSharedListQuery(query) ? { tags: ['collabs'] } : { noStore: true },
     );
     if (!body?.meta) throw new ApiError(502, 'bad_response');
     return collabListResponseSchema.parse(A.toListResponse(body.data, body.meta));
