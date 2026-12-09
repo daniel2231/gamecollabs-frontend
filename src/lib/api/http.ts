@@ -16,13 +16,13 @@ import {
   matchResponseSchema,
   propertyDetailSchema,
   statsSchema,
-  type SubmissionKind,
   submissionSchema,
   taxonomyTermSchema,
   uploadedMediaSchema,
   type CollabQuery,
   type EntityKind,
   type Locale,
+  type SubmissionKind,
 } from '@/schema';
 import * as A from './adapt';
 import { apiBaseUrl } from './config';
