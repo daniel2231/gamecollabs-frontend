@@ -147,13 +147,13 @@ describe('목 API: PRD 규칙', () => {
     await expect(svc.mockPublicApi.submitReport({ ...report, collab: 'sample-draft-attack-on-titan' }, '1.2.3.4')).rejects.toMatchObject({ status: 404 });
 
     const open = await svc.mockAdminApi.listSubmissions({ status: 'new' });
-    expect(open.counts).toEqual({ tip: 1, correction: 1 });
+    expect(open.counts).toEqual({ tip: 1, correction: 1, feedback: 0 });
     const correction = (await svc.mockAdminApi.listSubmissions({ status: 'new', kind: 'correction' })).items;
     expect(correction).toHaveLength(1);
     expect(correction[0]).toMatchObject({ url: null, note: report.note, collab: { id: 'k_taiko_jagariko', slug, status: 'published' } });
 
     await svc.mockAdminApi.updateSubmission(correction[0]!.id, 'accepted');
-    expect((await svc.mockAdminApi.listSubmissions({ status: 'new' })).counts).toEqual({ tip: 1, correction: 0 });
+    expect((await svc.mockAdminApi.listSubmissions({ status: 'new' })).counts).toEqual({ tip: 1, correction: 0, feedback: 0 });
     expect((await svc.mockAdminApi.listSubmissions({ status: 'accepted' })).items).toHaveLength(1);
   });
 

@@ -435,8 +435,23 @@ describe('제보', () => {
     expect(submissionSchema.parse(current)).toMatchObject({ id: 's1', kind: 'correction', collab });
     const legacy = A.toSubmission({ _id: 's2', status: 'new', url: 'https://example.com', note: null, locale: null, createdAt: '2026-10-19T01:00:00.000Z' });
     expect(submissionSchema.parse(legacy)).toMatchObject({ id: 's2', kind: 'tip', collab: null, locale: null });
-    expect(A.submissionCounts([current, legacy])).toEqual({ tip: 1, correction: 1 });
-    expect(A.submissionCounts([current, legacy], { tip: 7, correction: 3 })).toEqual({ tip: 7, correction: 3 });
+    expect(A.submissionCounts([current, legacy])).toEqual({ tip: 1, correction: 1, feedback: 0 });
+    expect(A.submissionCounts([current, legacy], { tip: 7, correction: 3, feedback: 2 })).toEqual({ tip: 7, correction: 3, feedback: 2 });
+    expect(legacy).toMatchObject({ category: null, path: null, member: null });
+    const feedback = A.toSubmission({
+      id: 's3',
+      kind: 'feedback',
+      status: 'new',
+      url: null,
+      note: '모바일에서 검색창이 닫혀요',
+      locale: 'ko',
+      collab: null,
+      category: 'bug',
+      path: '/ko/collabs',
+      member: { id: 'm1', name: 'Tester' },
+      createdAt: '2026-12-09T01:00:00.000Z',
+    });
+    expect(submissionSchema.parse(feedback)).toMatchObject({ kind: 'feedback', category: 'bug', path: '/ko/collabs', member: { name: 'Tester' } });
   });
 
   it('입력 검증: tip은 주소, correction은 콜라보와 5자 이상 내용이 필요하다', () => {
@@ -450,6 +465,22 @@ describe('제보', () => {
     expect(issues({ kind: 'correction', collab: 'a-x-b', note: '틀림', locale: 'en' })).toEqual({ note: 'too_short' });
     expect(issues({ kind: 'correction', note: '종료일이 틀렸습니다', locale: 'en' })).toEqual({ collab: 'required' });
     expect(issues({ kind: 'correction', collab: 'a-x-b', note: '종료일이 틀렸습니다', locale: 'en' })).toEqual({});
+  });
+
+  it('입력 검증: feedback은 분류와 5자 이상 내용이 필요하고 path는 사이트 경로만 받는다', () => {
+    const issues = (v: unknown) => {
+      const r = submissionInputSchema.safeParse(v);
+      return r.success ? {} : Object.fromEntries(r.error.issues.map((i) => [i.path.join('.'), i.message]));
+    };
+    const ok = { kind: 'feedback', category: 'suggestion', note: '다크 모드가 있으면 좋겠어요', locale: 'ko' };
+    expect(issues(ok)).toEqual({});
+    expect(issues({ ...ok, path: '/ko/collabs?q=pubg', member: '0123456789abcdef01234567' })).toEqual({});
+    expect(issues({ kind: 'feedback', note: '좋아요', locale: 'ko' })).toEqual({ category: 'required', note: 'too_short' });
+    expect(issues({ ...ok, note: undefined })).toEqual({ note: 'required' });
+    expect(issues({ ...ok, path: 'https://example.com/' })).toEqual({ path: 'invalid_path' });
+    expect(issues({ ...ok, path: '//example.com/' })).toEqual({ path: 'invalid_path' });
+    expect(issues({ ...ok, collab: 'a-x-b' })).toEqual({ collab: 'not_allowed' });
+    expect(issues({ kind: 'tip', url: 'https://example.com/a', category: 'bug', locale: 'ko' })).toEqual({ category: 'not_allowed' });
   });
 });
 

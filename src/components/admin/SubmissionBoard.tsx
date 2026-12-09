@@ -20,7 +20,7 @@ const KINDS: { kind: SubmissionKind | undefined; label: string }[] = [
   { kind: 'tip', label: '새 콜라보' },
 ];
 
-const KIND_LABEL: Record<SubmissionKind, string> = { correction: '오류 제보', tip: '새 콜라보' };
+const KIND_LABEL: Record<SubmissionKind, string> = { correction: '오류 제보', tip: '새 콜라보', feedback: '피드백' };
 const COLLAB_STATUS_LABEL = { draft: '초안', in_review: '검수 요청됨', published: '발행됨', archived: '보관' } as const;
 
 function href(status: SubmissionStatus, kind?: SubmissionKind) {
