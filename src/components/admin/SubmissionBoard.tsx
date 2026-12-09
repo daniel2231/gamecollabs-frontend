@@ -249,7 +249,7 @@ function SubmissionCard({ item }: { item: Submission }) {
                       </Text>
                     </Text>
                   ) : (
-                    <Text color="gray">비회원</Text>
+                    <Text color="gray">탈퇴한 회원</Text>
                   )}
                 </DataList.Value>
               </DataList.Item>
