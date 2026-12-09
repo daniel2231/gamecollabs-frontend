@@ -36,7 +36,7 @@ import * as seed from './data';
 import type { DbCollab, DbCompany, DbProperty } from './data';
 
 /** 제보: 대상 콜라보는 id로만 두고 조회할 때 붙인다. ipHash는 백엔드처럼 주소 대신 해시 */
-type DbSubmission = Omit<Submission, 'collab'> & { collabId: string | null; ipHash: string };
+type DbSubmission = Omit<Submission, 'collab' | 'member'> & { collabId: string | null; memberId: string | null; ipHash: string };
 type Store = {
   terms: TaxonomyTerm[];
   properties: DbProperty[];
@@ -467,8 +467,20 @@ export const mockPublicApi: PublicApi = {
     }
     const url = input.url ?? null;
     const note = input.note || null;
+    const feedback = input.kind === 'feedback';
+    const category = feedback ? (input.category ?? null) : null;
+    const path = feedback ? (input.path ?? null) : null;
+    // 차단·삭제된 회원이면 연결 없이 저장한다
+    const memberId = feedback && input.member ? (db.members.find((m) => m.id === input.member && m.active)?.id ?? null) : null;
     const open = db.submissions.find(
-      (x) => x.status === 'new' && x.kind === input.kind && (input.kind === 'tip' ? x.url === url : x.collabId === collabId && x.note === note),
+      (x) =>
+        x.status === 'new' &&
+        x.kind === input.kind &&
+        (input.kind === 'tip'
+          ? x.url === url
+          : feedback
+            ? x.category === category && x.note === note && x.path === path && x.memberId === memberId
+            : x.collabId === collabId && x.note === note),
     );
     if (open) return;
     db.submissions.push({
@@ -479,6 +491,9 @@ export const mockPublicApi: PublicApi = {
       note,
       locale: input.locale,
       collabId,
+      category,
+      path,
+      memberId,
       ipHash,
       createdAt: now(),
     });
@@ -535,6 +550,7 @@ export function mockMemberApi(token: string): MemberApi {
       await delay();
       const m = member();
       db.members = db.members.filter((x) => x !== m);
+      for (const s of db.submissions) if (s.memberId === m.id) s.memberId = null;
     },
     async listBookmarks(locale, cursor) {
       await delay();
@@ -642,11 +658,15 @@ function assertVersionFree(version: string, exceptId?: string) {
   }
 }
 
-function toSubmission({ collabId, ipHash: _ipHash, ...s }: DbSubmission): Submission {
+function toSubmission({ collabId, memberId, ipHash: _ipHash, ...s }: DbSubmission): Submission {
   const c = collabId ? db.collabs.find((x) => x.id === collabId) : undefined;
+  const m = memberId ? db.members.find((x) => x.id === memberId) : undefined;
   return {
     ...s,
+    category: s.category ?? null,
+    path: s.path ?? null,
     collab: c ? { id: c.id, slug: c.slug, status: c.status, title: { ko: c.i18n.ko.title, en: c.i18n.en.title } } : null,
+    member: m ? { id: m.id, name: m.globalName || m.username } : null,
   };
 }
 
@@ -1128,6 +1148,7 @@ export const mockAdminApi: AdminApi = {
     await delay();
     if (!db.members.some((x) => x.id === id)) throw new ApiError(404, 'not_found');
     db.members = db.members.filter((x) => x.id !== id);
+    for (const s of db.submissions) if (s.memberId === id) s.memberId = null;
   },
 
   async createTerm(input: TermInput) {
@@ -1219,7 +1240,7 @@ export const mockAdminApi: AdminApi = {
       .slice(0, 100)
       .map(toSubmission);
     const open = (k: Submission['kind']) => db.submissions.filter((x) => x.status === 'new' && x.kind === k).length;
-    return { items, counts: { tip: open('tip'), correction: open('correction') } };
+    return { items, counts: { tip: open('tip'), correction: open('correction'), feedback: open('feedback') } };
   },
 
   async updateSubmission(id, status) {

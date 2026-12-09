@@ -924,6 +924,10 @@ export type BeSubmission = {
   note: string | null;
   locale: string | null;
   collab?: Submission['collab'];
+  /** feedback 이전 백엔드에는 없다 */
+  category?: Submission['category'];
+  path?: string | null;
+  member?: Submission['member'];
   createdAt: string;
 };
 
@@ -936,6 +940,9 @@ export function toSubmission(s: BeSubmission): Submission {
     note: s.note ?? null,
     locale: s.locale === 'ko' || s.locale === 'en' ? s.locale : null,
     collab: s.collab ?? null,
+    category: s.category ?? null,
+    path: s.path ?? null,
+    member: s.member ?? null,
     createdAt: s.createdAt,
   };
 }
@@ -943,5 +950,9 @@ export function toSubmission(s: BeSubmission): Submission {
 /** 종류별 미처리 건수. 백엔드가 meta.counts를 주지 않으면 받은 미처리 항목으로 센다 */
 export function submissionCounts(items: Submission[], counts?: Partial<Record<SubmissionKind, number>>): Record<SubmissionKind, number> {
   const open = (kind: SubmissionKind) => items.filter((s) => s.kind === kind && s.status === 'new').length;
-  return { tip: counts?.tip ?? open('tip'), correction: counts?.correction ?? open('correction') };
+  return {
+    tip: counts?.tip ?? open('tip'),
+    correction: counts?.correction ?? open('correction'),
+    feedback: counts?.feedback ?? open('feedback'),
+  };
 }
