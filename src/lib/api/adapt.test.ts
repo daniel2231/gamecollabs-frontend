@@ -467,15 +467,15 @@ describe('제보', () => {
     expect(issues({ kind: 'correction', collab: 'a-x-b', note: '종료일이 틀렸습니다', locale: 'en' })).toEqual({});
   });
 
-  it('입력 검증: feedback은 분류와 5자 이상 내용이 필요하고 path는 사이트 경로만 받는다', () => {
+  it('입력 검증: feedback은 회원·분류·5자 이상 내용이 필요하고 path는 사이트 경로만 받는다', () => {
     const issues = (v: unknown) => {
       const r = submissionInputSchema.safeParse(v);
       return r.success ? {} : Object.fromEntries(r.error.issues.map((i) => [i.path.join('.'), i.message]));
     };
-    const ok = { kind: 'feedback', category: 'suggestion', note: '다크 모드가 있으면 좋겠어요', locale: 'ko' };
+    const ok = { kind: 'feedback', category: 'suggestion', note: '다크 모드가 있으면 좋겠어요', member: '0123456789abcdef01234567', locale: 'ko' };
     expect(issues(ok)).toEqual({});
-    expect(issues({ ...ok, path: '/ko/collabs?q=pubg', member: '0123456789abcdef01234567' })).toEqual({});
-    expect(issues({ kind: 'feedback', note: '좋아요', locale: 'ko' })).toEqual({ category: 'required', note: 'too_short' });
+    expect(issues({ ...ok, path: '/ko/collabs?q=pubg' })).toEqual({});
+    expect(issues({ kind: 'feedback', note: '좋아요', locale: 'ko' })).toEqual({ category: 'required', member: 'required', note: 'too_short' });
     expect(issues({ ...ok, note: undefined })).toEqual({ note: 'required' });
     expect(issues({ ...ok, path: 'https://example.com/' })).toEqual({ path: 'invalid_path' });
     expect(issues({ ...ok, path: '//example.com/' })).toEqual({ path: 'invalid_path' });

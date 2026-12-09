@@ -1,7 +1,7 @@
 import { Flex, Heading, Text } from '@radix-ui/themes';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ReportForm } from '@/components/report/ReportForm';
+import { FeedbackForm } from '@/components/report/FeedbackForm';
 import type { Locale } from '@/i18n/routing';
 import { alternatesFor } from '@/lib/seo';
 
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/feedback
   };
 }
 
-/** 사이트 의견 보내기. 푸터의 대화상자와 같은 폼을 링크로 열 수 있게 둔 페이지 */
+/** 사이트 의견 보내기(로그인 회원만). 푸터의 대화상자와 같은 폼을 링크로 열 수 있게 둔 페이지 */
 export default async function FeedbackPage({ params }: PageProps<'/[locale]/feedback'>) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
@@ -33,7 +33,7 @@ export default async function FeedbackPage({ params }: PageProps<'/[locale]/feed
             {t('feedbackDescription')}
           </Text>
         </Flex>
-        <ReportForm kind="feedback" />
+        <FeedbackForm />
       </Flex>
     </div>
   );

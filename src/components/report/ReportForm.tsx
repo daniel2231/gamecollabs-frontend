@@ -1,11 +1,12 @@
 'use client';
 
 import { CheckCircledIcon } from '@radix-ui/react-icons';
-import { Button, Callout, Flex, RadioCards, Text, TextArea, TextField } from '@radix-ui/themes';
+import { Button, Callout, Flex, Link as RadixLink, RadioCards, Text, TextArea, TextField } from '@radix-ui/themes';
 import { useLocale, useTranslations } from 'next-intl';
 import { useActionState, useId, useState } from 'react';
 import { submitReport, type ReportState } from '@/app/[locale]/(site)/actions';
 import { FEEDBACK_CATEGORIES, type SubmissionKind } from '@/schema';
+import { loginHref } from '@/components/member/loginHref';
 import { Turnstile } from './Turnstile';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || null;
@@ -165,7 +166,17 @@ function ReportFormInner({ kind, collab, path, onClose, onAgain }: Props & { onA
 
         {error && !error.fields && (
           <Callout.Root color="red" size="1" role="alert">
-            <Callout.Text>{t(`error.${error.error}`)}</Callout.Text>
+            <Callout.Text>
+              {t(`error.${error.error}`)}
+              {error.error === 'login_required' && (
+                <>
+                  {' '}
+                  <RadixLink href={loginHref()} rel="nofollow">
+                    {t('feedbackLogin')}
+                  </RadixLink>
+                </>
+              )}
+            </Callout.Text>
           </Callout.Root>
         )}
 

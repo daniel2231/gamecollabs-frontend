@@ -36,9 +36,9 @@ function ko({ operator, email }: LegalContact): string {
 
 **피드백**
 
-- 항목: 고른 분류(버그·제안·기타), 입력한 내용과 링크(선택), 피드백을 보낸 페이지 주소, 화면 언어, 접속 IP 주소의 해시값, 로그인한 상태라면 회원 식별값(Discord 사용자 ID)
+- 항목: 고른 분류(버그·제안·기타), 입력한 내용과 링크(선택), 피드백을 보낸 페이지 주소, 화면 언어, 접속 IP 주소의 해시값, 보낸 회원의 식별값(Discord 사용자 ID)
 - 목적: 서비스 개선과 오류 확인, 반복 제출·자동 입력 등 남용 방지
-- 로그인하지 않아도 보낼 수 있으며, 이름이나 연락처는 받지 않습니다. 로그인한 상태로 보내면 운영자가 피드백을 보낸 회원을 알 수 있습니다. IP 주소는 제보와 같은 방식으로 해시로만 기록합니다. 내용에 개인정보를 적지 말아 주세요.
+- 피드백은 Discord로 로그인한 회원만 보낼 수 있으며, 운영자는 피드백을 보낸 회원을 알 수 있습니다. 이메일 등 별도의 연락처는 받지 않습니다. IP 주소는 제보와 같은 방식으로 해시로만 기록합니다. 내용에 개인정보를 적지 말아 주세요.
 
 **서비스 이용 과정에서 자동으로 생성되는 정보**
 
@@ -154,9 +154,9 @@ You can browse every collab without an account. We process the information below
 
 **Feedback**
 
-- Data: the category you pick (bug, suggestion, other), the message and optional link you enter, the address of the page you sent it from, your display language, a hash of your IP address, and, if you are signed in, your member identifier (Discord user ID)
+- Data: the category you pick (bug, suggestion, other), the message and optional link you enter, the address of the page you sent it from, your display language, a hash of your IP address, and the member identifier (Discord user ID) of the member who sent it
 - Purpose: improving the Service and diagnosing errors, and preventing spam and automated submissions
-- You can send feedback without signing in, and we don’t ask for your name or contact details. If you send it while signed in, the operator can see which member sent it. Your IP address is stored only as a hash, as with submissions. Please don’t put personal information in the message.
+- Only members signed in with Discord can send feedback, and the operator can see which member sent it. We don’t ask for an email address or any other contact details. Your IP address is stored only as a hash, as with submissions. Please don’t put personal information in the message.
 
 **Information generated automatically when you use the Service**
 

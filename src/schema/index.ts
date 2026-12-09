@@ -599,7 +599,7 @@ export const submissionInputSchema = z
     category: z.enum(FEEDBACK_CATEGORIES).optional(),
     /** feedback: 보내던 페이지 */
     path: sitePathSchema.optional(),
-    /** feedback: 로그인한 회원 id. 서버 액션이 세션에서 넣고 폼 입력은 쓰지 않는다 */
+    /** feedback(회원 전용, 필수): 로그인한 회원 id. 서버 액션이 세션에서 넣고 폼 입력은 쓰지 않는다 */
     member: z.string().regex(/^[a-f0-9]{24}$/i).optional(),
     locale: localeSchema,
     turnstileToken: z.string().max(4096).optional(),
@@ -617,6 +617,7 @@ export const submissionInputSchema = z
     if (v.kind === 'feedback') {
       if (v.collab !== undefined) ctx.addIssue({ code: 'custom', path: ['collab'], message: 'not_allowed' });
       if (!v.category) ctx.addIssue({ code: 'custom', path: ['category'], message: 'required' });
+      if (!v.member) ctx.addIssue({ code: 'custom', path: ['member'], message: 'required' });
       if (!v.note) ctx.addIssue({ code: 'custom', path: ['note'], message: 'required' });
       else if (v.note.length < 5) ctx.addIssue({ code: 'custom', path: ['note'], message: 'too_short' });
       return;

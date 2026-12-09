@@ -157,6 +157,15 @@ describe('목 API: PRD 규칙', () => {
     expect((await svc.mockAdminApi.listSubmissions({ status: 'accepted' })).items).toHaveLength(1);
   });
 
+  it('피드백: 활성 회원만 보낼 수 있다', async () => {
+    const feedback = { kind: 'feedback' as const, category: 'bug' as const, note: '검색창이 자꾸 닫혀요', locale: 'ko' as const };
+    await expect(svc.mockPublicApi.submitReport({ ...feedback, member: '0123456789abcdef01234567' }, '5.6.7.8')).rejects.toMatchObject({
+      status: 403,
+      code: 'member_inactive',
+    });
+    expect((await svc.mockAdminApi.listSubmissions({ status: 'new', kind: 'feedback' })).items).toHaveLength(0);
+  });
+
   it('제보: IP당 시간당 10건까지만 받는다', async () => {
     for (let i = 0; i < 10; i++) await svc.mockPublicApi.submitReport({ kind: 'tip', url: `https://example.com/${i}`, locale: 'ko' }, '5.6.7.8');
     await expect(svc.mockPublicApi.submitReport({ kind: 'tip', url: 'https://example.com/x', locale: 'ko' }, '5.6.7.8')).rejects.toMatchObject({ code: 'rate_limited' });

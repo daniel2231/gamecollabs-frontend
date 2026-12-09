@@ -3,7 +3,7 @@
 import { Dialog, Link as RadixLink } from '@radix-ui/themes';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { ReportForm } from './ReportForm';
+import { FeedbackForm } from './FeedbackForm';
 
 /** 푸터의 “의견 보내기”: 사이트 자체에 대한 불편·제안을 보내는 대화상자 */
 export function FeedbackDialog() {
@@ -31,7 +31,7 @@ export function FeedbackDialog() {
         <Dialog.Description size="2" color="gray" mb="4">
           {t('feedbackDescription')}
         </Dialog.Description>
-        <ReportForm kind="feedback" path={path} onClose={() => setOpen(false)} />
+        <FeedbackForm path={path} onClose={() => setOpen(false)} />
       </Dialog.Content>
     </Dialog.Root>
   );

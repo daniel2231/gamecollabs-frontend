@@ -13,7 +13,7 @@ export type ReportState =
   | { status: 'sent' }
   | {
       status: 'error';
-      error: 'invalid' | 'rate_limited' | 'bot_check' | 'not_found' | 'unknown';
+      error: 'invalid' | 'rate_limited' | 'bot_check' | 'not_found' | 'login_required' | 'unknown';
       fields?: Partial<Record<ReportField, ReportFieldError>>;
       /** 폼이 제출 후 비워지므로 입력값을 돌려줘 다시 채운다 */
       values: ReportValues;
@@ -23,7 +23,7 @@ const FIELD_ERRORS = new Set<string>(['required', 'invalid_url', 'too_short', 't
 const MEMBER_ID = /^[a-f0-9]{24}$/;
 const PAGE_PATH = /^\/(?!\/)\S*$/;
 
-/** feedback에 붙일 회원 id. 폼이 아니라 로그인 쿠키에서만 읽는다(세션이 없거나 깨졌으면 익명) */
+/** feedback을 보내는 회원 id. 폼이 아니라 로그인 쿠키에서만 읽는다(세션이 없거나 깨졌으면 undefined) */
 async function feedbackMember(): Promise<string | undefined> {
   try {
     const id = (await getMemberSession())?.id;
@@ -46,6 +46,9 @@ export async function submitReport(_prev: ReportState, form: FormData): Promise<
   if (str('website')) return { status: 'sent' };
   const kind = str('kind');
   const values: ReportValues = { url: str('url'), note: str('note'), category: str('category') };
+  // 피드백은 로그인 회원만 보낼 수 있다(연락처 대신 회원 계정으로 보낸 사람을 안다)
+  const member = kind === 'feedback' ? await feedbackMember() : undefined;
+  if (kind === 'feedback' && !member) return { status: 'error', error: 'login_required', values };
   // 보낸 페이지 경로는 참고용이라 형식이 어긋나면 오류 대신 버린다
   const path = str('path');
   const parsed = submissionInputSchema.safeParse({
@@ -57,7 +60,7 @@ export async function submitReport(_prev: ReportState, form: FormData): Promise<
       ? {
           category: values.category,
           path: path && path.length <= 500 && PAGE_PATH.test(path) ? path : undefined,
-          member: await feedbackMember(),
+          member,
         }
       : {}),
     locale: str('locale'),
@@ -89,6 +92,8 @@ export async function submitReport(_prev: ReportState, form: FormData): Promise<
     if (e instanceof ApiError) {
       if (e.code === 'rate_limited' || e.status === 429) return { status: 'error', error: 'rate_limited', values };
       if (e.code === 'bot_check_failed') return { status: 'error', error: 'bot_check', values };
+      // 로그인한 뒤 차단·삭제된 회원
+      if (e.code === 'member_inactive' || e.status === 403) return { status: 'error', error: 'login_required', values };
       if (e.status === 404) return { status: 'error', error: 'not_found', values };
       if (e.status === 422) return { status: 'error', error: 'invalid', values };
     }
