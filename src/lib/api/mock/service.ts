@@ -470,8 +470,12 @@ export const mockPublicApi: PublicApi = {
     const feedback = input.kind === 'feedback';
     const category = feedback ? (input.category ?? null) : null;
     const path = feedback ? (input.path ?? null) : null;
-    // 차단·삭제된 회원이면 연결 없이 저장한다
-    const memberId = feedback && input.member ? (db.members.find((m) => m.id === input.member && m.active)?.id ?? null) : null;
+    // 피드백은 활성 회원만(차단·삭제된 회원은 백엔드처럼 403)
+    let memberId: string | null = null;
+    if (feedback) {
+      memberId = db.members.find((m) => m.id === input.member && m.active)?.id ?? null;
+      if (!memberId) throw new ApiError(403, 'member_inactive', 'feedback requires an active member');
+    }
     const open = db.submissions.find(
       (x) =>
         x.status === 'new' &&

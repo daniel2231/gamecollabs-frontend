@@ -308,7 +308,8 @@
       "rate_limited": "Too many reports. Please try again in an hour.",
       "bot_check": "The bot check failed. Please try again.",
       "not_found": "We couldn’t find this collab. Please reload the page.",
-      "unknown": "We couldn’t send your report. Please try again shortly."
+      "unknown": "We couldn’t send your report. Please try again shortly.",
+      "login_required": "Only signed-in members can send feedback. Please sign in again."
     },
     "feedbackOpen": "Send feedback",
     "feedbackTitle": "Send feedback",
@@ -320,8 +321,10 @@
       "suggestion": "Suggestion",
       "other": "Other"
     },
-    "privacyFeedback": "We don’t ask for contact details. We record the page you sent this from and, if you’re signed in, your member account. To prevent abuse we only keep a hash of your IP address.",
-    "againFeedback": "Send more feedback"
+    "privacyFeedback": "We don’t ask for an email address or other contact details. Your member account and the page you sent this from are recorded, and to prevent abuse we only keep a hash of your IP address.",
+    "againFeedback": "Send more feedback",
+    "feedbackLoginRequired": "Only members signed in with Discord can send feedback. You’ll come back to this page after signing in.",
+    "feedbackLogin": "Sign in to send feedback"
   },
   "Stats": {
     "title": "Game collab statistics",
