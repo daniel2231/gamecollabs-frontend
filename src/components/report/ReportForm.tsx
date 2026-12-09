@@ -1,11 +1,11 @@
 'use client';
 
 import { CheckCircledIcon } from '@radix-ui/react-icons';
-import { Button, Callout, Flex, Text, TextArea, TextField } from '@radix-ui/themes';
+import { Button, Callout, Flex, RadioCards, Text, TextArea, TextField } from '@radix-ui/themes';
 import { useLocale, useTranslations } from 'next-intl';
 import { useActionState, useId, useState } from 'react';
 import { submitReport, type ReportState } from '@/app/[locale]/(site)/actions';
-import type { SubmissionKind } from '@/schema';
+import { FEEDBACK_CATEGORIES, type SubmissionKind } from '@/schema';
 import { Turnstile } from './Turnstile';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || null;
@@ -14,6 +14,8 @@ type Props = {
   kind: SubmissionKind;
   /** correction: 대상 콜라보 slug */
   collab?: string;
+  /** feedback: 의견을 보낸 페이지 경로(참고용) */
+  path?: string;
   /** 보낸 뒤 화면의 닫기 버튼(대화상자에서만) */
   onClose?: () => void;
 };
@@ -24,7 +26,7 @@ export function ReportForm(props: Props) {
   return <ReportFormInner key={round} {...props} onAgain={() => setRound((r) => r + 1)} />;
 }
 
-function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: () => void }) {
+function ReportFormInner({ kind, collab, path, onClose, onAgain }: Props & { onAgain: () => void }) {
   const t = useTranslations('Report');
   const locale = useLocale();
   const id = useId();
@@ -46,7 +48,7 @@ function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: 
             </Button>
           )}
           <Button type="button" variant={onClose ? 'surface' : 'solid'} onClick={onAgain}>
-            {t('again')}
+            {t(kind === 'feedback' ? 'againFeedback' : 'again')}
           </Button>
         </Flex>
       </Flex>
@@ -54,20 +56,22 @@ function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: 
   }
 
   const error = state.status === 'error' ? state : null;
-  const fieldError = (field: 'url' | 'note') => {
+  const fieldError = (field: 'url' | 'note' | 'category') => {
     const code = error?.fields?.[field];
     return code ? t(`fieldError.${code}`) : null;
   };
   const urlError = fieldError('url');
   const noteError = fieldError('note');
+  const categoryError = fieldError('category');
   const urlRequired = kind === 'tip';
-  const noteRequired = kind === 'correction';
+  const noteRequired = kind !== 'tip';
 
   return (
     <form action={action}>
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="locale" value={locale} />
       {collab && <input type="hidden" name="collab" value={collab} />}
+      {path && <input type="hidden" name="path" value={path} />}
       {/* 봇 거르기: 사람에게는 보이지 않는 칸 */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
         <label>
@@ -77,8 +81,41 @@ function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: 
       </div>
 
       <Flex direction="column" gap="4">
-        {kind === 'correction' && (
-          <Field id={`${id}-note`} label={t('note.correction')} hint={t('noteHint.correction')} error={noteError} required>
+        {kind === 'feedback' && (
+          <Flex direction="column" gap="1">
+            <Text id={`${id}-category`} size="2" weight="medium">
+              {t('category.label')}
+              <Text color="gray" weight="regular">
+                {' '}
+                {t('required')}
+              </Text>
+            </Text>
+            <RadioCards.Root
+              name="category"
+              required
+              defaultValue={error?.values.category}
+              columns="repeat(auto-fit, minmax(100px, 1fr))"
+              size="1"
+              aria-labelledby={`${id}-category`}
+              aria-describedby={categoryError ? `${id}-category-hint` : undefined}
+              aria-invalid={categoryError ? true : undefined}
+            >
+              {FEEDBACK_CATEGORIES.map((c) => (
+                <RadioCards.Item key={c} value={c}>
+                  <Text size="2">{t(`category.${c}`)}</Text>
+                </RadioCards.Item>
+              ))}
+            </RadioCards.Root>
+            {categoryError && (
+              <Text id={`${id}-category-hint`} size="1" color="red" role="alert">
+                {categoryError}
+              </Text>
+            )}
+          </Flex>
+        )}
+
+        {kind !== 'tip' && (
+          <Field id={`${id}-note`} label={t(`note.${kind}`)} hint={t(`noteHint.${kind}`)} error={noteError} required>
             <TextArea
               id={`${id}-note`}
               name="note"
@@ -87,7 +124,7 @@ function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: 
               minLength={5}
               maxLength={1000}
               defaultValue={error?.values.note}
-              placeholder={t('notePlaceholder.correction')}
+              placeholder={t(`notePlaceholder.${kind}`)}
               aria-invalid={noteError ? true : undefined}
               aria-describedby={`${id}-note-hint`}
             />
@@ -133,7 +170,7 @@ function ReportFormInner({ kind, collab, onClose, onAgain }: Props & { onAgain: 
         )}
 
         <Text size="1" color="gray">
-          {t('privacy')}
+          {t(kind === 'feedback' ? 'privacyFeedback' : 'privacy')}
         </Text>
 
         <Flex gap="2" justify="end">

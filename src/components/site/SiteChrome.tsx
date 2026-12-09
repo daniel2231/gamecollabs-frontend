@@ -1,5 +1,6 @@
 import { Flex, Link as RadixLink, Text } from '@radix-ui/themes';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { FeedbackDialog } from '@/components/report/FeedbackDialog';
 import { Link } from '@/i18n/navigation';
 import { isMockApi } from '@/lib/api';
 import { PRIVACY_PATH, TERMS_PATH } from '@/lib/legal';
@@ -30,6 +31,7 @@ export async function SiteFooter() {
             <RadixLink asChild size="2" color="gray">
               <Link href="/report">{t('report')}</Link>
             </RadixLink>
+            <FeedbackDialog />
             <RadixLink asChild size="2" color="gray">
               <Link href="/changelog">{t('changelog')}</Link>
             </RadixLink>
