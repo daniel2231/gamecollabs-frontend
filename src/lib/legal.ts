@@ -3,7 +3,7 @@ export const PRIVACY_PATH = '/privacy';
 export const TERMS_PATH = '/terms';
 
 /** 시행일. 본문을 바꿀 때 함께 올리고, 이전 판은 git 기록으로 남는다 */
-export const LEGAL_EFFECTIVE_DATE = '2026-11-13';
+export const LEGAL_EFFECTIVE_DATE = '2026-12-16';
 
 export type LegalContact = {
   /** 운영자(개인정보 보호책임자) 이름. 비우면 "GameCollabs 운영자" */

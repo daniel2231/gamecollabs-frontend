@@ -3,9 +3,9 @@ import type { LegalContact } from '@/lib/legal';
 
 /**
  * 개인정보 처리방침 본문(마크다운). 「개인정보 보호법」 제30조와 표준 개인정보 처리방침 작성지침의 항목 순서를 따른다.
- * 실제 수집 항목은 Discord 콜백(src/app/api/auth/discord/callback), 제보 액션((site)/actions.ts),
+ * 실제 수집 항목은 Discord 콜백(src/app/api/auth/discord/callback), 제보·피드백 액션((site)/actions.ts),
  * Analytics·Turnstile 컴포넌트, 쿠키 설정(lib/auth/member.ts, proxy.ts)과 맞춰야 한다.
- * 백엔드(gamecollabs-backend)와 맞춘 사실: 회원 탈퇴는 즉시 하드 삭제, 제보의 ipHash는 90일 뒤 비움(purge-ip-hashes 작업),
+ * 백엔드(gamecollabs-backend)와 맞춘 사실: 회원 탈퇴는 즉시 하드 삭제(피드백의 memberId도 비움), 제보·피드백의 ipHash는 90일 뒤 비움(purge-ip-hashes 작업),
  * 접속 기록에서 X-Client-IP는 지움(logger.ts redact), 컨테이너 로그는 10MB × 3개, 국내 자체 서버 + Cloudflare Tunnel,
  * DB 백업은 Cloudflare R2에 30일. 백엔드에서 이 값을 바꾸면 여기도 고친다.
  */
@@ -34,6 +34,12 @@ function ko({ operator, email }: LegalContact): string {
 - 목적: 제보 내용 확인과 콜라보 정보 등록·수정, 반복 제출·자동 입력 등 남용 방지
 - 이름이나 연락처는 받지 않습니다. IP 주소는 원래 값을 저장하지 않고, 비밀값을 섞은 해시로만 기록해 해시만으로는 원래 주소를 알 수 없습니다. 메모에 개인정보를 적지 말아 주세요.
 
+**피드백**
+
+- 항목: 고른 분류(버그·제안·기타), 입력한 내용과 링크(선택), 피드백을 보낸 페이지 주소, 화면 언어, 접속 IP 주소의 해시값, 로그인한 상태라면 회원 식별값(Discord 사용자 ID)
+- 목적: 서비스 개선과 오류 확인, 반복 제출·자동 입력 등 남용 방지
+- 로그인하지 않아도 보낼 수 있으며, 이름이나 연락처는 받지 않습니다. 로그인한 상태로 보내면 운영자가 피드백을 보낸 회원을 알 수 있습니다. IP 주소는 제보와 같은 방식으로 해시로만 기록합니다. 내용에 개인정보를 적지 말아 주세요.
+
 **서비스 이용 과정에서 자동으로 생성되는 정보**
 
 - 항목: 접속 IP 주소, 브라우저·기기 정보, 방문 페이지와 시각, 쿠키, 서버 접속 기록
@@ -42,8 +48,9 @@ function ko({ operator, email }: LegalContact): string {
 ## 2. 보유 및 이용 기간
 
 - 회원 정보와 저장·팔로우 목록: 탈퇴할 때까지 보관하며, 탈퇴하면 운영 데이터베이스에서 바로 지웁니다. 장애 복구용 데이터베이스 백업에는 최대 30일 동안 남아 있다가 자동으로 지워집니다.
-- 제보의 IP 해시: 제보한 날부터 90일 뒤 자동으로 지웁니다(데이터베이스 백업에는 최대 30일 더 남습니다).
+- 제보·피드백의 IP 해시: 보낸 날부터 90일 뒤 자동으로 지웁니다(데이터베이스 백업에는 최대 30일 더 남습니다).
 - 제보 내용(링크, 메모): 콜라보 정보의 근거 기록으로 서비스를 운영하는 동안 보관합니다. 개인을 식별하는 정보가 아니며, 지우기를 원하면 아래 9항의 문의처로 요청해 주세요.
+- 피드백 내용(분류, 내용, 링크, 페이지 주소): 서비스 개선 기록으로 서비스를 운영하는 동안 보관합니다. 피드백에 연결된 회원 식별값은 탈퇴할 때 함께 지워 피드백이 더는 회원과 연결되지 않습니다. 피드백 자체를 지우려면 아래 9항의 문의처로 요청해 주세요.
 - API 서버의 접속 기록: 방문자 IP 주소는 남기지 않으며, 일정 용량(서비스별 30MB)을 넘으면 오래된 기록부터 자동으로 지웁니다.
 - 로그인 쿠키: 최대 30일. 로그아웃하면 바로 지워집니다.
 - 이용 통계(Google Analytics): 이벤트 데이터는 2개월, 사용자 수준 데이터는 14개월 뒤 자동으로 지워집니다.
@@ -55,14 +62,14 @@ function ko({ operator, email }: LegalContact): string {
 
 ## 4. 처리 위탁과 국외 이전
 
-회원 정보와 제보를 저장하는 데이터베이스와 API 서버는 운영자가 대한민국에서 직접 운영합니다. 그 밖에 아래 업체의 서비스를 이용하며, 이 과정에서 정보가 국외(주로 미국)에서 처리될 수 있습니다. 각 업체는 정보를 전송받은 시점부터 자신의 개인정보 처리방침에 따라 처리합니다.
+회원 정보, 제보와 피드백을 저장하는 데이터베이스와 API 서버는 운영자가 대한민국에서 직접 운영합니다. 그 밖에 아래 업체의 서비스를 이용하며, 이 과정에서 정보가 국외(주로 미국)에서 처리될 수 있습니다. 각 업체는 정보를 전송받은 시점부터 자신의 개인정보 처리방침에 따라 처리합니다.
 
-- **Vercel Inc.** (미국): 웹사이트 호스팅. 모든 방문의 접속 IP 주소, 요청 정보, 접속 국가가 처리되며, 로그인할 때 받은 Discord 프로필과 제보 내용이 국내 서버로 전달되는 과정에서 거쳐 갑니다. 보유 기간: Vercel의 로그 보관 정책에 따름.
-- **Cloudflare, Inc.** (미국): ① 국내 API 서버로 들어가는 통신을 중계하는 보안 터널(Cloudflare Tunnel). 회원 정보, 제보 내용, 제보자 IP 주소가 암호화된 상태로 거쳐 가며 저장되지 않습니다. ② 데이터베이스 백업 저장(Cloudflare R2). 회원 정보, 저장·팔로우 목록, 제보 내용이 매일 백업되어 30일 동안 보관됩니다. ③ 제보 폼의 자동 입력 방지(Turnstile). 브라우저·기기 정보와 접속 IP 주소가 전송됩니다.
+- **Vercel Inc.** (미국): 웹사이트 호스팅. 모든 방문의 접속 IP 주소, 요청 정보, 접속 국가가 처리되며, 로그인할 때 받은 Discord 프로필과 제보·피드백 내용이 국내 서버로 전달되는 과정에서 거쳐 갑니다. 보유 기간: Vercel의 로그 보관 정책에 따름.
+- **Cloudflare, Inc.** (미국): ① 국내 API 서버로 들어가는 통신을 중계하는 보안 터널(Cloudflare Tunnel). 회원 정보, 제보·피드백 내용, 보낸 사람의 IP 주소가 암호화된 상태로 거쳐 가며 저장되지 않습니다. ② 데이터베이스 백업 저장(Cloudflare R2). 회원 정보, 저장·팔로우 목록, 제보·피드백 내용이 매일 백업되어 30일 동안 보관됩니다. ③ 제보·피드백 폼의 자동 입력 방지(Turnstile). 브라우저·기기 정보와 접속 IP 주소가 전송됩니다.
 - **Discord Inc.** (미국): 회원 로그인(OAuth). 로그인할 때 Discord에서 위 1항의 프로필 정보를 받습니다.
 - **Google LLC** (미국): 이용 통계(Google Analytics). 쿠키, 접속 IP 주소, 브라우저·기기 정보, 방문 페이지가 전송되며, 위 2항의 기간 동안 보관됩니다.
 
-정보는 이용자가 서비스를 이용하는 시점(백업은 매일 1회)에 네트워크를 통해 암호화되어 전송됩니다. 국외 이전을 원하지 않으면 Discord 로그인과 제보 기능을 쓰지 않거나, 아래 6항의 방법으로 통계 수집을 거부할 수 있습니다. 다만 호스팅은 서비스 제공에 꼭 필요해 거부할 수 없습니다.
+정보는 이용자가 서비스를 이용하는 시점(백업은 매일 1회)에 네트워크를 통해 암호화되어 전송됩니다. 국외 이전을 원하지 않으면 Discord 로그인과 제보·피드백 기능을 쓰지 않거나, 아래 6항의 방법으로 통계 수집을 거부할 수 있습니다. 다만 호스팅은 서비스 제공에 꼭 필요해 거부할 수 없습니다.
 
 ## 5. 개인정보의 파기
 
@@ -76,7 +83,7 @@ function ko({ operator, email }: LegalContact): string {
 - \`ct_discord_state\`: Discord 로그인 요청 위조 방지(10분, 로그인하는 동안에만)
 - \`NEXT_LOCALE\`: 고른 언어 기억
 - \`_ga\`, \`_ga_*\`: Google Analytics 이용 통계
-- Cloudflare Turnstile이 제보 폼에서 자동 입력 방지를 위해 쓰는 쿠키
+- Cloudflare Turnstile이 제보·피드백 폼에서 자동 입력 방지를 위해 쓰는 쿠키
 
 브라우저 설정에서 쿠키 저장을 거부하거나 지울 수 있습니다. 이 경우 로그인 같은 일부 기능을 쓸 수 없습니다. Google Analytics 수집만 거부하려면 [Google 애널리틱스 차단 브라우저 부가기능](https://tools.google.com/dlpage/gaoptout)을 쓸 수 있습니다.
 
@@ -86,7 +93,7 @@ function ko({ operator, email }: LegalContact): string {
 
 - 열람: [내 계정](/ko/account) 페이지에서 저장된 프로필과 저장·팔로우 수를 볼 수 있습니다.
 - 정정: 프로필 정보는 Discord에서 바꾼 뒤 다시 로그인하면 반영됩니다.
-- 삭제: [내 계정](/ko/account) 페이지에서 바로 탈퇴할 수 있으며, 탈퇴하면 회원 정보와 목록이 모두 지워집니다.
+- 삭제: [내 계정](/ko/account) 페이지에서 바로 탈퇴할 수 있으며, 탈퇴하면 회원 정보와 목록이 모두 지워지고, 보낸 피드백과 회원의 연결도 끊어집니다.
 - 그 밖의 요구는 아래 9항의 문의처로 보내 주시면 지체 없이 처리합니다.
 
 ## 8. 안전성 확보 조치
@@ -145,6 +152,12 @@ You can browse every collab without an account. We process the information below
 - Purpose: checking your submission and adding or correcting collab information, and preventing spam and automated submissions
 - We don’t ask for your name or contact details. We never store your IP address itself, only a hash mixed with a secret, so the address can’t be read back from it. Please don’t put personal information in the note.
 
+**Feedback**
+
+- Data: the category you pick (bug, suggestion, other), the message and optional link you enter, the address of the page you sent it from, your display language, a hash of your IP address, and, if you are signed in, your member identifier (Discord user ID)
+- Purpose: improving the Service and diagnosing errors, and preventing spam and automated submissions
+- You can send feedback without signing in, and we don’t ask for your name or contact details. If you send it while signed in, the operator can see which member sent it. Your IP address is stored only as a hash, as with submissions. Please don’t put personal information in the message.
+
 **Information generated automatically when you use the Service**
 
 - Data: IP address, browser and device information, pages visited and when, cookies, server access logs
@@ -153,8 +166,9 @@ You can browse every collab without an account. We process the information below
 ## 2. How long we keep it
 
 - Member information and your saves and follows: until you delete your account, then deleted from the live database immediately. They remain in disaster-recovery database backups for up to 30 days, which are then deleted automatically.
-- IP hash on submissions: deleted automatically 90 days after the submission (it can remain in database backups for up to 30 more days).
+- IP hash on submissions and feedback: deleted automatically 90 days after it was sent (it can remain in database backups for up to 30 more days).
 - Submission content (link, note): kept for as long as the Service runs, as the source record for collab information. It doesn’t identify you; contact us as in section 9 to have yours deleted.
+- Feedback content (category, message, link, page address): kept for as long as the Service runs, as a record for improving the Service. The member identifier attached to your feedback is removed when you delete your account, so the feedback is no longer linked to you. Contact us as in section 9 to have the feedback itself deleted.
 - API server access logs: don’t contain visitors’ IP addresses, and the oldest entries are deleted automatically once they exceed a fixed size (30 MB per service).
 - Sign-in cookie: up to 30 days; removed as soon as you sign out.
 - Usage statistics (Google Analytics): event data is deleted after 2 months and user-level data after 14 months.
@@ -166,14 +180,14 @@ We don’t share your personal information with third parties, except where the 
 
 ## 4. Service providers and international transfers
 
-The database and API server that store member information and submissions are run by the operator in the Republic of Korea. We also use the providers below, so your information may be processed outside your country, mainly in the United States. Each provider handles the information it receives under its own privacy policy.
+The database and API server that store member information, submissions and feedback are run by the operator in the Republic of Korea. We also use the providers below, so your information may be processed outside your country, mainly in the United States. Each provider handles the information it receives under its own privacy policy.
 
-- **Vercel Inc.** (USA): website hosting. Every visit’s IP address, request details and country are processed, and the Discord profile received at sign-in and your submissions pass through it on their way to our server in Korea. Retention: per Vercel’s log retention.
-- **Cloudflare, Inc.** (USA): (1) a secure tunnel (Cloudflare Tunnel) that carries traffic to our API server in Korea; member information, submissions and submitters’ IP addresses pass through it encrypted and are not stored. (2) Database backup storage (Cloudflare R2); member information, saves, follows and submissions are backed up daily and kept for 30 days. (3) Bot protection on the submission form (Turnstile); browser and device information and your IP address are sent.
+- **Vercel Inc.** (USA): website hosting. Every visit’s IP address, request details and country are processed, and the Discord profile received at sign-in and your submissions and feedback pass through it on their way to our server in Korea. Retention: per Vercel’s log retention.
+- **Cloudflare, Inc.** (USA): (1) a secure tunnel (Cloudflare Tunnel) that carries traffic to our API server in Korea; member information, submissions, feedback and senders’ IP addresses pass through it encrypted and are not stored. (2) Database backup storage (Cloudflare R2); member information, saves, follows, submissions and feedback are backed up daily and kept for 30 days. (3) Bot protection on the submission and feedback forms (Turnstile); browser and device information and your IP address are sent.
 - **Discord Inc.** (USA): member sign-in (OAuth). We receive the profile information in section 1 from Discord when you sign in.
 - **Google LLC** (USA): usage statistics (Google Analytics). Cookies, IP address, browser and device information and pages visited are sent and kept for the periods in section 2.
 
-Information is transferred encrypted over the network at the moment you use the Service (backups once a day). If you don’t want it transferred, you can avoid Discord sign-in and submissions, or opt out of statistics as described in section 6. Hosting is essential to providing the Service and can’t be opted out of.
+Information is transferred encrypted over the network at the moment you use the Service (backups once a day). If you don’t want it transferred, you can avoid Discord sign-in, submissions and feedback, or opt out of statistics as described in section 6. Hosting is essential to providing the Service and can’t be opted out of.
 
 ## 5. Deletion
 
@@ -187,7 +201,7 @@ We use the following cookies.
 - \`ct_discord_state\`: protects the Discord sign-in request against forgery (10 minutes, only while signing in)
 - \`NEXT_LOCALE\`: remembers your language
 - \`_ga\`, \`_ga_*\`: Google Analytics usage statistics
-- Cookies Cloudflare Turnstile uses for bot protection on the submission form
+- Cookies Cloudflare Turnstile uses for bot protection on the submission and feedback forms
 
 You can block or delete cookies in your browser settings; some features, such as signing in, won’t work without them. To opt out of Google Analytics only, use the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout).
 
@@ -197,7 +211,7 @@ You can access, correct or delete your personal information, or ask us to stop p
 
 - Access: your [account](/en/account) page shows your stored profile and how many collabs you saved and follow.
 - Correction: change your profile on Discord and sign in again.
-- Deletion: delete your account from your [account](/en/account) page; this removes your member information and lists.
+- Deletion: delete your account from your [account](/en/account) page; this removes your member information and lists and unlinks any feedback you sent.
 - For anything else, contact us as described in section 9 and we will respond without delay.
 
 ## 8. Security
