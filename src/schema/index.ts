@@ -578,11 +578,16 @@ export type ApiErrorBody = z.infer<typeof apiErrorSchema>;
 
 // ── 제보 (F-15) ───────────────────────────────────────────────
 
-/** tip: 아직 없는 콜라보 제보 · correction: 발행된 콜라보의 오류 제보 */
-export const SUBMISSION_KINDS = ['tip', 'correction'] as const;
+/** tip: 아직 없는 콜라보 제보 · correction: 발행된 콜라보의 오류 제보 · feedback: 사이트 자체에 대한 의견 */
+export const SUBMISSION_KINDS = ['tip', 'correction', 'feedback'] as const;
 export type SubmissionKind = (typeof SUBMISSION_KINDS)[number];
 export const SUBMISSION_STATUSES = ['new', 'accepted', 'dismissed'] as const;
 export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
+/** 피드백 분류(kind feedback에만) */
+export const FEEDBACK_CATEGORIES = ['bug', 'suggestion', 'other'] as const;
+export type FeedbackCategory = (typeof FEEDBACK_CATEGORIES)[number];
+/** 이 사이트 안의 경로("/ko/collabs/foo?x=1"). 전체 URL·"//"로 시작하는 주소·공백은 받지 않는다 */
+export const sitePathSchema = z.string().trim().max(500, 'too_long').regex(/^\/(?!\/)[^\s]*$/, 'invalid_path');
 
 /** 방문자 제보: POST /v1/submissions 본문(서버 액션이 검증 후 X-Client-IP와 함께 보낸다) */
 export const submissionInputSchema = z
@@ -591,12 +596,29 @@ export const submissionInputSchema = z
     url: z.url({ protocol: /^https?$/, error: 'invalid_url' }).max(2000, 'too_long').optional(),
     collab: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(200).optional(),
     note: z.string().trim().max(1000, 'too_long').optional(),
+    category: z.enum(FEEDBACK_CATEGORIES).optional(),
+    /** feedback: 보내던 페이지 */
+    path: sitePathSchema.optional(),
+    /** feedback: 로그인한 회원 id. 서버 액션이 세션에서 넣고 폼 입력은 쓰지 않는다 */
+    member: z.string().regex(/^[a-f0-9]{24}$/i).optional(),
     locale: localeSchema,
     turnstileToken: z.string().max(4096).optional(),
   })
   .superRefine((v, ctx) => {
+    if (v.kind !== 'feedback') {
+      for (const key of ['category', 'path', 'member'] as const) {
+        if (v[key] !== undefined) ctx.addIssue({ code: 'custom', path: [key], message: 'not_allowed' });
+      }
+    }
     if (v.kind === 'tip') {
       if (!v.url) ctx.addIssue({ code: 'custom', path: ['url'], message: 'required' });
+      return;
+    }
+    if (v.kind === 'feedback') {
+      if (v.collab !== undefined) ctx.addIssue({ code: 'custom', path: ['collab'], message: 'not_allowed' });
+      if (!v.category) ctx.addIssue({ code: 'custom', path: ['category'], message: 'required' });
+      if (!v.note) ctx.addIssue({ code: 'custom', path: ['note'], message: 'required' });
+      else if (v.note.length < 5) ctx.addIssue({ code: 'custom', path: ['note'], message: 'too_short' });
       return;
     }
     if (!v.collab) ctx.addIssue({ code: 'custom', path: ['collab'], message: 'required' });
@@ -617,6 +639,10 @@ export const submissionSchema = z.object({
   collab: z
     .object({ id: z.string(), slug: z.string(), status: z.enum(COLLAB_STATUSES), title: z.object({ ko: z.string(), en: z.string() }) })
     .nullable(),
+  /** feedback만: 분류, 보내던 페이지, 보낸 회원(익명이거나 회원을 삭제했으면 null) */
+  category: z.enum(FEEDBACK_CATEGORIES).nullable(),
+  path: z.string().nullable(),
+  member: z.object({ id: z.string(), name: z.string() }).nullable(),
   createdAt: z.iso.datetime(),
 });
 export type Submission = z.infer<typeof submissionSchema>;
