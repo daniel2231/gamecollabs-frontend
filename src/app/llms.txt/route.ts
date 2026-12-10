@@ -29,7 +29,7 @@ export async function GET() {
 >
 > ${ko('description')}
 
-Every entry is reviewed by a person against public sources (official announcements, press releases, store pages) before it is published. Dates that have not been announced are left blank rather than guessed. Content is available in Korean (\`/ko\`) and English (\`/en\`); the URL structure is the same in both.
+Every entry links to its public sources (official announcements, press releases, store pages). Dates that have not been announced are left blank rather than guessed. Content is available in Korean (\`/ko\`) and English (\`/en\`); the URL structure is the same in both.
 
 ## Main pages
 

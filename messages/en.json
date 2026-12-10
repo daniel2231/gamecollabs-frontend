@@ -3,7 +3,7 @@
     "collabCount": "{count, plural, one {# collab} other {# collabs}}",
     "loading": "Loading…",
     "name": "GameCollabs",
-    "description": "Which anime, films, characters and brands have teamed up with which games, and when. Every collab is checked by hand against public sources.",
+    "description": "Which anime, films, characters and brands have teamed up with which games, and when, with links to the sources.",
     "nav": {
       "main": "Main menu",
       "collabs": "Collabs",
@@ -93,7 +93,7 @@
       "platform": "{label} game collabs",
       "collab_type": "{label} collabs"
     },
-    "landingDescription": "{title}: {count, plural, one {# collab} other {# collabs}}, checked against public sources and sorted by start date.",
+    "landingDescription": "{title}: {count, plural, one {# collab} other {# collabs}}, sorted by start date.",
     "copyLink": "Copy filter link",
     "copied": "Copied",
     "copyFailed": "Couldn't copy. Copy it from the address bar instead.",
@@ -384,7 +384,7 @@
     },
     "method": {
       "collectionStart": "We started collecting in April 2026. Collabs that started before then are only partly covered.",
-      "published": "Only collabs we have reviewed and published are counted.",
+      "published": "Only published collabs are counted.",
       "start": "The monthly trend uses each collab's start date. A year's statistics count only collabs that started that year.",
       "multi": "A collab can fall under several categories, regions or platforms, so shares can add up to more than 100%. Several partners of the same category count once for that category.",
       "coverage": "These numbers only cover collabs on this site, not the whole industry.",
