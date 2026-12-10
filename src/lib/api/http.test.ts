@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createHttpAdminApi } from './http';
+import { parseCollabQuery } from '@/lib/filters';
+import { createHttpAdminApi, isSharedListQuery } from './http';
 import { ApiError } from './types';
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -133,5 +134,23 @@ describe('작품 홈 노출 지원 확인(HTTP)', () => {
     expect(await createHttpAdminApi('admin').supportsFeatured()).toBe(false);
     vi.stubGlobal('fetch', vi.fn(async () => json(200, { data: { slug: 'x' } })));
     expect(await createHttpAdminApi('admin').supportsFeatured()).toBe(false);
+  });
+});
+
+describe('목록 캐시 범위(ISR 쓰기 절약)', () => {
+  const q = (sp: Record<string, string>) => parseCollabQuery(sp);
+
+  it('필터 없음·필터 하나는 캐시한다', () => {
+    expect(isSharedListQuery(q({}))).toBe(true);
+    expect(isSharedListQuery(q({ phase: 'ongoing', sort: 'start_asc', limit: '5' }))).toBe(true);
+    expect(isSharedListQuery(q({ category: 'anime' }))).toBe(true);
+  });
+
+  it('검색어·다음 페이지·고정·여러 필터는 캐시하지 않는다', () => {
+    expect(isSharedListQuery(q({ q: '진격' }))).toBe(false);
+    expect(isSharedListQuery({ ...q({}), cursor: 'abc' })).toBe(false);
+    expect(isSharedListQuery(q({ property: 'pubg' }))).toBe(false);
+    expect(isSharedListQuery(q({ phase: 'ongoing', category: 'anime' }))).toBe(false);
+    expect(isSharedListQuery(q({ category: 'anime,movie' }))).toBe(false);
   });
 });

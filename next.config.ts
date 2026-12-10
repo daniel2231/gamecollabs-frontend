@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
     return [{ source: '/:locale(ko|en)/collabs/:slug.md', destination: '/:locale/collabs/:slug/md' }];
   },
   images: {
+    // Vercel Hobby 한도(이미지 변환 5천 건/월)를 아끼는 설정. 업로드 커버는 내용 해시 주소라 바뀌지 않으니 31일 캐시하고,
+    // 만들 수 있는 너비·품질·형식을 줄여 같은 이미지의 변환 수를 줄인다. MEDIA_VARIANTS=1이면 커버는 이 경로를 아예 타지 않는다
+    minimumCacheTTL: 2678400,
+    formats: ['image/webp'],
+    qualities: [75],
+    deviceSizes: [640, 828, 1200, 1600],
+    imageSizes: [256, 384],
     remotePatterns: process.env.MEDIA_BASE_URL ? [new URL(`${process.env.MEDIA_BASE_URL}/**`)] : [],
   },
 };
