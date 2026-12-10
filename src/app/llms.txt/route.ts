@@ -21,7 +21,7 @@ export async function GET() {
     getTranslations({ locale: 'ko', namespace: 'Site' }),
   ]);
   const page = (locale: string, path: string) => `${base}/${locale}${path}`;
-  const both = (path: string) => routing.locales.map((l) => `[${l}](${page(l, path)})`).join(' · ');
+  const both = (path: string) => routing.locales.map((l) => `[${l}](${page(l, path)})`).join(' / ');
 
   const body = `# ${en('name')}
 
@@ -51,7 +51,7 @@ Every entry is reviewed by a person against public sources (official announcemen
 ## Feeds
 
 - [Sitemap](${base}/sitemap.xml): every published page in both languages
-- RSS, latest published collabs: ${routing.locales.map((l) => `[${l}](${page(l, '/rss.xml')})`).join(' · ')}
+- RSS, latest published collabs: ${routing.locales.map((l) => `[${l}](${page(l, '/rss.xml')})`).join(' / ')}
 
 ## Optional
 

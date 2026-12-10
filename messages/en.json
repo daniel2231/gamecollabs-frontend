@@ -334,7 +334,7 @@
     "yearLeadPlanned": "{count, plural, one {# game × IP collab} other {# game × IP collabs}} announced to start in {year}, counted by month, category and the games and IPs involved.",
     "metaDescription": "Statistics on {count, plural, one {# game × IP collab} other {# game × IP collabs}}: monthly and yearly trends, partner categories such as anime, webtoons and brands, and the games, IPs and companies with the most collabs.",
     "yearMetaDescription": "{count, plural, one {# game collab} other {# game collabs}} that started in {year}: monthly trend, partner categories, and the games, IPs and companies with the most collabs.",
-    "ogSubtitle": "{count, plural, one {# collab} other {# collabs}} · {range}",
+    "ogSubtitle": "{count, plural, one {# collab} other {# collabs}} / {range}",
     "breadcrumb": "Statistics",
     "years": {
       "label": "Year",

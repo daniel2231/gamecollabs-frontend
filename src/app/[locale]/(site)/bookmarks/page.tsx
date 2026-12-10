@@ -40,7 +40,7 @@ export default async function BookmarksPage({ params, searchParams }: PageProps<
         <div>
           <h1>{t('bookmarks')}</h1>
           <p className="ct-stats-lead">
-            {list.total > 0 ? `${t('bookmarksPage.count', { count: list.total })} · ` : ''}
+            {list.total > 0 ? `${t('bookmarksPage.count', { count: list.total })} / ` : ''}
             {t('bookmarksPage.description')}
           </p>
         </div>

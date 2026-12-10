@@ -73,7 +73,7 @@ export function collabMarkdown(collab: CollabDetail, { base, locale, text }: { b
     out.push(`## ${L.parties}`, '');
     for (const p of collab.parties) {
       const original = p.name.original && p.name.original !== p.name.value ? ` (${p.name.original})` : '';
-      out.push(`- ${link(p.name.value, page(`/properties/${p.slug}`))}${original} — ${text.partyRole(p.role)} · ${p.kind.label}`);
+      out.push(`- ${link(p.name.value, page(`/properties/${p.slug}`))}${original} — ${text.partyRole(p.role)} / ${p.kind.label}`);
     }
     out.push('');
   }
@@ -95,15 +95,15 @@ export function collabMarkdown(collab: CollabDetail, { base, locale, text }: { b
   if (collab.sources.length) {
     out.push(`## ${L.sources}`, '');
     for (const s of collab.sources) {
-      const meta = [s.publisher, text.sourceType(s.type), s.isPrimary ? L.primary : null, `${L.accessed} ${s.accessedAt}`].filter(Boolean).join(' · ');
-      out.push(`- ${link(s.title, s.url)} — ${meta}${s.archiveUrl ? ` · ${link(L.archived, s.archiveUrl)}` : ''}`);
+      const meta = [s.publisher, text.sourceType(s.type), s.isPrimary ? L.primary : null, `${L.accessed} ${s.accessedAt}`].filter(Boolean).join(' / ');
+      out.push(`- ${link(s.title, s.url)} — ${meta}${s.archiveUrl ? ` / ${link(L.archived, s.archiveUrl)}` : ''}`);
     }
     out.push('');
   }
 
   if (collab.related.length) {
     out.push(`## ${L.related}`, '');
-    for (const r of collab.related) out.push(`- ${link(r.title, page(`/collabs/${r.slug}.md`))} — ${text.relation(r.relation)} · ${text.period(r)}`);
+    for (const r of collab.related) out.push(`- ${link(r.title, page(`/collabs/${r.slug}.md`))} — ${text.relation(r.relation)} / ${text.period(r)}`);
     out.push('');
   }
 

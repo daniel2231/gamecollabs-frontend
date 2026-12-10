@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   // 상태·기간을 앞에 두어 검색 결과에서 바로 보이게 하고, 요약이 없으면 페이지에 무엇이 있는지 적는다
   const phase = collab.phase === 'ended' && collab.period.endKind === 'conditional' ? tPeriod('endedEstimated') : tPhase(collab.phase);
-  const lead = known ? `${phase} · ${formatPeriod(collab.period, periodLabels(tPeriod))}` : phase;
+  const lead = known ? `${phase} / ${formatPeriod(collab.period, periodLabels(tPeriod))}` : phase;
   const description = clampDescription(`${lead}. ${collab.summary || tDetail('descriptionFallback')}`);
   const path = `/collabs/${slug}`;
   const alternates = alternatesFor(locale, path);
@@ -150,7 +150,7 @@ export default async function CollabDetailPage({ params }: Props) {
                       {t('coverCredit', { credit: collab.cover.credit })}
                       {collab.cover.originalUrl && (
                         <>
-                          {' · '}
+                          {' / '}
                           <RadixLink href={collab.cover.originalUrl} target="_blank" rel="noopener noreferrer" color="gray">
                             ↗
                           </RadixLink>
@@ -266,7 +266,7 @@ export default async function CollabDetailPage({ params }: Props) {
                     {collab.parties.map((p) => (
                       <Link key={p.slug} href={`/properties/${p.slug}`} className="ct-card-link">
                         <Text size="1" color="gray">
-                          {tRole(p.role)} · {p.kind.label}
+                          {tRole(p.role)} / {p.kind.label}
                         </Text>
                         <Text size="4" weight="bold">
                           {p.name.value}
@@ -393,10 +393,10 @@ async function Sources({ collab }: { collab: CollabDetail }) {
             </RadixLink>
             <Text as="div" size="2" color="gray">
               {s.publisher}
-              {s.isPrimary && ` · ${t('primary')}`}
+              {s.isPrimary && ` / ${t('primary')}`}
               {s.archiveUrl && (
                 <>
-                  {' · '}
+                  {' / '}
                   <RadixLink href={s.archiveUrl} target="_blank" rel="noopener noreferrer" color="gray">
                     {t('archived')}
                   </RadixLink>

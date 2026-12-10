@@ -82,7 +82,7 @@ export default async function StatsPage({ params }: PageProps<'/[locale]/stats'>
 
           <StatsSection id="monthly" title={t('section.monthly')} note={since}>
             <ColumnChart
-              label={`${t('section.monthly')} · ${since}`}
+              label={`${t('section.monthly')} / ${since}`}
               columns={monthColumns(recentMonths(stats.monthly, now), locale)}
               caption={[t('method.collectionStart'), stats.undated > 0 ? t('chart.undated', { count: stats.undated }) : null].filter(Boolean).join(' ')}
             />

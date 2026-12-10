@@ -11,6 +11,6 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
   const { locale, slug } = await params;
   const p = await api.getProperty(slug, locale as Locale);
   const tSite = await getTranslations({ locale: locale as Locale, namespace: 'Site' });
-  const subtitle = p ? `${p.kind.label} · ${tSite('collabCount', { count: p.stats.collabCount })}` : '';
+  const subtitle = p ? `${p.kind.label} / ${tSite('collabCount', { count: p.stats.collabCount })}` : '';
   return ogCard({ siteName: tSite('name'), title: p?.name.value ?? tSite('name'), subtitle });
 }

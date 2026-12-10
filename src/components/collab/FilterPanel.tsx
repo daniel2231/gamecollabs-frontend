@@ -258,7 +258,7 @@ function MonthPicker({ label, value, onCommit }: { label: string; value?: string
       </Text>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
         <Select.Root value={year || ANY} onValueChange={(v) => update(v === ANY ? '' : v, v === ANY ? '' : month)}>
-          <Select.Trigger aria-label={`${label} · ${t('year')}`} placeholder={t('year')} />
+          <Select.Trigger aria-label={`${label} / ${t('year')}`} placeholder={t('year')} />
           <Select.Content position="popper">
             <Select.Item value={ANY}>{t('anyYear')}</Select.Item>
             {years.map((y) => (
@@ -269,7 +269,7 @@ function MonthPicker({ label, value, onCommit }: { label: string; value?: string
           </Select.Content>
         </Select.Root>
         <Select.Root value={month || ANY} onValueChange={(v) => update(v === ANY ? '' : year, v === ANY ? '' : v)}>
-          <Select.Trigger aria-label={`${label} · ${t('month')}`} placeholder={t('month')} />
+          <Select.Trigger aria-label={`${label} / ${t('month')}`} placeholder={t('month')} />
           <Select.Content position="popper">
             <Select.Item value={ANY}>{t('anyMonth')}</Select.Item>
             {months.map((m) => (

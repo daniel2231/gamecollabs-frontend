@@ -41,7 +41,7 @@ export function Timeline({ items, order }: { items: Item[]; order: 'desc' | 'asc
                     <SignalX text={item.heading} />
                   </Text>
                   <Text size="2" color="gray">
-                    <SignalX text={[...item.collabTypes, ...item.platforms, ...item.regions].map((x) => x.label).join(' · ') || item.title} />
+                    <SignalX text={[...item.collabTypes, ...item.platforms, ...item.regions].map((x) => x.label).join(' / ') || item.title} />
                   </Text>
                 </Flex>
                 <Flex align="center" gap="2" wrap="wrap">

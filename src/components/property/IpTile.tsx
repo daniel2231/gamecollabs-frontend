@@ -25,7 +25,7 @@ export function IpTile({ property: p, collabs }: { property: FeaturedProperty; c
       </div>
       <span className="ct-ip-name">{p.name.value}</span>
       <span className="ct-ip-meta">
-        {p.kind.label} · <span className="ct-mono">{collabs}</span>
+        {p.kind.label} / <span className="ct-mono">{collabs}</span>
       </span>
     </Link>
   );

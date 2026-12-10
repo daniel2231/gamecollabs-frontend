@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const t = await getTranslations({ locale, namespace: 'Site' });
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: t('name'), template: `%s · ${t('name')}` },
+    title: { default: t('name'), template: `%s / ${t('name')}` },
     description: t('description'),
     // canonical·hreflang은 각 페이지가 정한다. 여기에 두면 404·에러 페이지가 홈을 canonical로 물려받는다
     alternates: { types: { 'application/rss+xml': `/${locale}/rss.xml` } },
