@@ -38,9 +38,9 @@ export function FollowUpBoard({ view, items, unavailable }: Props) {
           후속 확인
         </Heading>
         <Text size="2" color="gray">
-          날짜나 내용이 덜 발표된 콜라보는 수집기가 다시 확인합니다. 소식이 없을수록 간격이 3 → 7 → 14 → 30일로 늘지만, 시작 30·14·7일 전과 당일에는
+          날짜나 내용이 덜 발표된 콜라보는 수집기가 다시 확인합니다. 소식이 없을수록 간격이 3 → 7 → 14 → 30일로 늘지만, 시작 30/14/7일 전과 당일에는
           꼭 확인하고 시작 직전 일주일과 시작 월 안에서는 3일마다, 진행 중인데 종료일이나 내용이 없으면 일주일마다 확인합니다. 순서는 발행된 것, 진행 중인 것,
-          시작이 가까운 것부터입니다. 초안은 바로 고쳐져 “자동 반영”에 남고, 검수 중·발행된
+          시작이 가까운 것부터입니다. 초안은 바로 고쳐져 “자동 반영”에 남고, 검수 중/발행된
           콜라보는 “제안”에서 반영 여부를 정합니다.
         </Text>
       </Flex>
@@ -145,8 +145,8 @@ function FollowUpCard({ item, view }: { item: FollowUpItem; view: FollowUpView }
             <DataList.Item>
               <DataList.Label>확인</DataList.Label>
               <DataList.Value>
-                마지막 {day(item.lastCheckedAt)} · 다음 {day(item.nextCheckAt)} · 연속 무변화 {item.unchanged}회
-                {item.reason && ` · 알림 기준: ${FOLLOW_UP_ESCALATION_HINT[item.reason]}`}
+                마지막 {day(item.lastCheckedAt)} / 다음 {day(item.nextCheckAt)} / 연속 무변화 {item.unchanged}회
+                {item.reason && ` / 알림 기준: ${FOLLOW_UP_ESCALATION_HINT[item.reason]}`}
               </DataList.Value>
             </DataList.Item>
           </DataList.Root>
@@ -248,7 +248,7 @@ function ChangeList({ old, change, label }: { old: Shown; change: FollowUpPropos
       <DataList.Item>
         <DataList.Label>{label}</DataList.Label>
         <DataList.Value>
-          {day(change.at)} · <span className="ct-mono">{change.by}</span>
+          {day(change.at)} / <span className="ct-mono">{change.by}</span>
         </DataList.Value>
       </DataList.Item>
     </DataList.Root>

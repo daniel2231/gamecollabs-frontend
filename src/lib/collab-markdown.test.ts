@@ -76,7 +76,7 @@ describe('collabMarkdown', () => {
   });
 
   it('참여 작품·회사를 같은 언어의 절대 주소로 잇고 원어 이름을 함께 쓴다', () => {
-    expect(md).toContain('- [Taiko no Tatsujin](https://x.test/en/properties/taiko) (太鼓の達人) — Host · Game');
+    expect(md).toContain('- [Taiko no Tatsujin](https://x.test/en/properties/taiko) (太鼓の達人) — Host / Game');
     expect(md).toContain('- [Bandai Namco](https://x.test/en/companies/bandai-namco) — Publisher');
   });
 
@@ -86,7 +86,7 @@ describe('collabMarkdown', () => {
   });
 
   it('출처의 대괄호를 이스케이프하고 유형·확인일을 붙인다', () => {
-    expect(md).toContain('- [Announcement \\[JP\\]](https://example.com/news) — Bandai Namco · Official · Primary source · Checked 2026-09-21');
+    expect(md).toContain('- [Announcement \\[JP\\]](https://example.com/news) — Bandai Namco / Official / Primary source / Checked 2026-09-21');
   });
 
   it('빈 섹션은 넣지 않고 줄바꿈 하나로 끝난다', () => {
@@ -99,7 +99,7 @@ describe('collabMarkdown', () => {
   it('관련 콜라보는 마크다운 사본으로 잇는다', () => {
     const withRelated = { ...collab, related: [{ ...collab, slug: 'taiko-other', title: 'Taiko × Other', relation: 'same_host' }] } as unknown as CollabDetail;
     expect(collabMarkdown(withRelated, { base: 'https://x.test', locale: 'ko', text })).toContain(
-      '- [Taiko × Other](https://x.test/ko/collabs/taiko-other.md) — Same game · 2025.01 – 2025.02',
+      '- [Taiko × Other](https://x.test/ko/collabs/taiko-other.md) — Same game / 2025.01 – 2025.02',
     );
   });
 });

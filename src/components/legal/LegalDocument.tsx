@@ -15,7 +15,7 @@ export async function LegalDocument({ kind, body }: { kind: 'privacy' | 'terms';
           <h1>{t(`${kind}.title`)}</h1>
           <p className="ct-stats-lead">
             {t('effective', { date: LEGAL_EFFECTIVE_DATE.replaceAll('-', '.') })}
-            {' · '}
+            {' / '}
             <RadixLink asChild color="gray">
               <Link href={other === 'privacy' ? PRIVACY_PATH : TERMS_PATH}>{t(`${other}.title`)}</Link>
             </RadixLink>

@@ -50,7 +50,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<'/[lo
   // 필터 하나짜리 랜딩: 결과가 있을 때만 색인. canonical은 그 필터만 남긴 주소
   if (landing && heading && list && list.total > 0) {
     const path = landingPath(landing);
-    const title = `${heading} · ${siteName}`;
+    const title = `${heading} / ${siteName}`;
     const description = t('landingDescription', { title: heading, count: list.total });
     return {
       title: { absolute: title },
@@ -60,7 +60,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<'/[lo
     };
   }
 
-  const title = `${t('title')} · ${siteName}`;
+  const title = `${t('title')} / ${siteName}`;
   return {
     title: { absolute: title },
     description: tSite('description'),

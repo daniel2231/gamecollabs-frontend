@@ -115,7 +115,7 @@ export async function matchEntities(name: string): Promise<ActionResult<MatchRes
 }
 
 const entityInputSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug는 소문자·숫자·하이픈만'),
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug는 소문자/숫자/하이픈만'),
   name: z.object({ ko: z.string().trim().min(1, '필수'), en: z.string().trim().min(1, '필수'), original: z.string().trim().nullable() }),
   aliases: z.array(z.string().trim().min(1)).max(50),
   category: z.string().nullable(),
@@ -150,7 +150,7 @@ export async function mergeEntities(kind: EntityKind, sourceId: string, targetId
 }
 
 const termInputSchema = z.object({
-  key: z.string().regex(/^[a-z_]+(\.[a-z0-9_]+)+$/, '소문자·숫자·밑줄과 점만 사용'),
+  key: z.string().regex(/^[a-z_]+(\.[a-z0-9_]+)+$/, '소문자/숫자/밑줄과 점만 사용'),
   taxonomy: taxonomySchema,
   parent: z.string().nullable(),
   label: z.object({ ko: z.string().trim().min(1, '필수'), en: z.string().trim().min(1, '필수') }),

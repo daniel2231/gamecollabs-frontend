@@ -24,7 +24,7 @@ const CARD_FRAME = { width: 16, height: 9, label: '카드' };
 
 /** 긴 변 1600px 이하로 줄여 WebP(안 되면 JPEG)로 다시 인코딩한다 */
 async function prepare(file: File): Promise<{ blob: Blob; width: number; height: number }> {
-  if (!ACCEPT.split(',').includes(file.type)) throw new Error('JPEG·PNG·WebP 이미지만 올릴 수 있습니다');
+  if (!ACCEPT.split(',').includes(file.type)) throw new Error('JPEG/PNG/WebP 이미지만 올릴 수 있습니다');
   if (file.size > MAX_INPUT_BYTES) throw new Error('원본이 너무 큽니다(25MB 이하)');
   const bitmap = await createImageBitmap(file).catch(() => {
     throw new Error('이미지를 읽지 못했습니다');
@@ -280,13 +280,13 @@ export function CoverField({ value, onChange, altFallback = { ko: '제목', en: 
         }}
       />
       <Text id={helpId} size="1" color="gray">
-        JPEG·PNG·WebP 파일이나 다른 웹페이지의 이미지를 끌어다 놓으세요. 영역을 선택한 뒤 이미지나 이미지 주소를 붙여넣어도(Ctrl+V) 됩니다. 긴 변 {COVER_MAX_EDGE}px 이하 WebP로 줄여 올리고, {frame.label}에서는 {ratioText}로
+        JPEG/PNG/WebP 파일이나 다른 웹페이지의 이미지를 끌어다 놓으세요. 영역을 선택한 뒤 이미지나 이미지 주소를 붙여넣어도(Ctrl+V) 됩니다. 긴 변 {COVER_MAX_EDGE}px 이하 WebP로 줄여 올리고, {frame.label}에서는 {ratioText}로
         보입니다.
         {value?.width && value.height && (
           <>
             {' '}
             현재 {value.width}×{value.height}
-            {coverFit(value, ratio) === 'contain' && ` · ${ratioText}와 비율이 많이 달라 ${frame.label}에서는 잘리지 않게 전체를 맞춰 보여줍니다`}
+            {coverFit(value, ratio) === 'contain' && ` / ${ratioText}와 비율이 많이 달라 ${frame.label}에서는 잘리지 않게 전체를 맞춰 보여줍니다`}
           </>
         )}
       </Text>
@@ -342,7 +342,7 @@ export function CoverField({ value, onChange, altFallback = { ko: '제목', en: 
           </div>
           {(value.alt.ko.trim() === '') !== (value.alt.en.trim() === '') && (
             <Text size="1" color="amber">
-              대체 텍스트는 한·영을 모두 채워야 저장됩니다. 한쪽만 있으면 둘 다 비운 것으로 저장됩니다.
+              대체 텍스트는 한/영을 모두 채워야 저장됩니다. 한쪽만 있으면 둘 다 비운 것으로 저장됩니다.
             </Text>
           )}
           <div>

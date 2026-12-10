@@ -106,7 +106,7 @@ export function QueueList({ items, nextCursor, filter, query, selectedId, emptyM
                 {q.title}
               </Text>
               <Text size="1" color="gray" suppressHydrationWarning>
-                {relative(q.updatedAt)} · 출처 {q.sourceCount}
+                {relative(q.updatedAt)} / 출처 {q.sourceCount}
               </Text>
             </Link>
           </li>

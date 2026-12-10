@@ -46,7 +46,7 @@ export default async function FeedPage({ params, searchParams }: PageProps<'/[lo
       {follows.length > 0 && (
         <section aria-label={t('feedPage.following')} style={{ marginBottom: 32 }}>
           <Text as="p" size="2" color="gray" mb="2">
-            {t('feedPage.following')} · {follows.length}
+            {t('feedPage.following')} / {follows.length}
           </Text>
           <Flex wrap="wrap" gap="2">
             {follows.map((f) => (
@@ -56,7 +56,7 @@ export default async function FeedPage({ params, searchParams }: PageProps<'/[lo
                   {f.kind && (
                     <Text color="gray" size="1">
                       {' '}
-                      · {f.kind}
+                      / {f.kind}
                     </Text>
                   )}
                 </Link>

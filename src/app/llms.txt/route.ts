@@ -21,7 +21,7 @@ export async function GET() {
     getTranslations({ locale: 'ko', namespace: 'Site' }),
   ]);
   const page = (locale: string, path: string) => `${base}/${locale}${path}`;
-  const both = (path: string) => routing.locales.map((l) => `[${l}](${page(l, path)})`).join(' · ');
+  const both = (path: string) => routing.locales.map((l) => `[${l}](${page(l, path)})`).join(' / ');
 
   const body = `# ${en('name')}
 
@@ -29,7 +29,7 @@ export async function GET() {
 >
 > ${ko('description')}
 
-Every entry is reviewed by a person against public sources (official announcements, press releases, store pages) before it is published. Dates that have not been announced are left blank rather than guessed. Content is available in Korean (\`/ko\`) and English (\`/en\`); the URL structure is the same in both.
+Every entry links to its public sources (official announcements, press releases, store pages). Dates that have not been announced are left blank rather than guessed. Content is available in Korean (\`/ko\`) and English (\`/en\`); the URL structure is the same in both.
 
 ## Main pages
 
@@ -51,7 +51,7 @@ Every entry is reviewed by a person against public sources (official announcemen
 ## Feeds
 
 - [Sitemap](${base}/sitemap.xml): every published page in both languages
-- RSS, latest published collabs: ${routing.locales.map((l) => `[${l}](${page(l, '/rss.xml')})`).join(' · ')}
+- RSS, latest published collabs: ${routing.locales.map((l) => `[${l}](${page(l, '/rss.xml')})`).join(' / ')}
 
 ## Optional
 

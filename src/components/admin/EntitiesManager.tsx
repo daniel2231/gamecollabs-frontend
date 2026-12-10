@@ -35,7 +35,7 @@ export function EntitiesManager({ kind, q, entities, kindOptions, featuredSuppor
     <Flex direction="column" gap="4">
       <Flex justify="between" align="center" wrap="wrap" gap="3">
         <Heading as="h1" size="6">
-          작품·회사
+          작품/회사
         </Heading>
         <Button onClick={() => setCreating(true)}>
           <PlusIcon /> 새 {noun}
@@ -45,7 +45,7 @@ export function EntitiesManager({ kind, q, entities, kindOptions, featuredSuppor
         <TabNav.Link asChild active={kind === 'property'}>
           <Link href="/admin/entities">
             <LinkPending />
-            작품 (게임·IP)
+            작품 (게임/IP)
           </Link>
         </TabNav.Link>
         <TabNav.Link asChild active={kind === 'company'}>
@@ -65,7 +65,7 @@ export function EntitiesManager({ kind, q, entities, kindOptions, featuredSuppor
           startSearch(() => router.replace(`/admin/entities${p.size ? `?${p}` : ''}`));
         }}
       >
-        <TextField.Root aria-label={`${noun} 검색`} placeholder="이름·별칭·slug" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 360 }}>
+        <TextField.Root aria-label={`${noun} 검색`} placeholder="이름/별칭/slug" value={search} onChange={(e) => setSearch(e.target.value)} style={{ maxWidth: 360 }}>
           <TextField.Slot>{searching ? <Spinner /> : <MagnifyingGlassIcon />}</TextField.Slot>
         </TextField.Root>
         <PendingMark pending={searching} />
@@ -92,7 +92,7 @@ export function EntitiesManager({ kind, q, entities, kindOptions, featuredSuppor
               <Table.RowHeaderCell>
                 <Text weight="medium">{e.name.ko}</Text>
                 <Text as="div" size="1" color="gray">
-                  {[e.name.en, e.name.original].filter(Boolean).join(' · ')}
+                  {[e.name.en, e.name.original].filter(Boolean).join(' / ')}
                 </Text>
               </Table.RowHeaderCell>
               <Table.Cell className="ct-mono">{e.slug}</Table.Cell>

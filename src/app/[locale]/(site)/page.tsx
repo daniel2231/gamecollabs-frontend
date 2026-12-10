@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
     getTranslations({ locale, namespace: 'Home' }),
     getTranslations({ locale, namespace: 'Site' }),
   ]);
-  const title = `${tSite('name')} · ${t('title')}`;
+  const title = `${tSite('name')} / ${t('title')}`;
   const description = tSite('description');
   return {
     title: { absolute: title },
@@ -96,7 +96,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <JsonLd data={websiteJsonLd({ name: tSite('name'), description: tSite('description'), url: `${siteUrl()}/${locale}`, locale })} />
       <VisuallyHidden>
         <h1>
-          {tSite('name')} · {t('title')}
+          {tSite('name')} / {t('title')}
         </h1>
       </VisuallyHidden>
 

@@ -119,7 +119,7 @@ export default async function StatsYearPage({ params }: Props) {
         />
 
         <StatsSection id="monthly" title={t('section.monthly')} note={t('chart.byStart')}>
-          <ColumnChart label={`${title} · ${t('section.monthly')}`} columns={monthColumns(months, locale)} />
+          <ColumnChart label={`${title} / ${t('section.monthly')}`} columns={monthColumns(months, locale)} />
         </StatsSection>
 
         <StatsBreakdown stats={stats} year={year} />

@@ -344,7 +344,7 @@ export type AdminVenue = z.infer<typeof adminVenueSchema>;
 
 /** 관리자 편집 폼 = PATCH /v1/admin/collabs/:id 본문 */
 export const collabInputSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug는 소문자·숫자·하이픈만'),
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug는 소문자/숫자/하이픈만'),
   i18n: z.object({ ko: i18nTextSchema, en: i18nTextSchema }),
   parties: z.array(z.object({ propertyId: z.string(), role: z.enum(PARTY_ROLES) })),
   companies: z.array(z.object({ companyId: z.string(), role: z.enum(COMPANY_ROLES) })),
@@ -656,7 +656,7 @@ export const changelogVersionSchema = z
   .trim()
   .min(1, '필수')
   .max(40, '40자 이하')
-  .regex(/^[0-9A-Za-z][0-9A-Za-z.+-]*$/, '영문·숫자·. - +만 사용');
+  .regex(/^[0-9A-Za-z][0-9A-Za-z.+-]*$/, '영문/숫자/. - +만 사용');
 
 /** GET /v1/changelog 항목. body는 요청 언어의 마크다운 */
 export const changelogEntrySchema = z.object({

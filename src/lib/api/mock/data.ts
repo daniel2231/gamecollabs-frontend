@@ -34,12 +34,12 @@ export const terms: TaxonomyTerm[] = [
     ['category.merchandise', '상품', 'Merchandise'],
   ]),
   ...buildTerms('partner_category', [
-    ['partner_category.anime_manga', '애니메이션·만화', 'Anime & Manga', ['Anime / Manga']],
-    ['partner_category.film_tv', '영화·TV', 'Film & TV', ['Film / TV', 'Movie / TV']],
+    ['partner_category.anime_manga', '애니메이션/만화', 'Anime & Manga', ['Anime / Manga']],
+    ['partner_category.film_tv', '영화/TV', 'Film & TV', ['Film / TV', 'Movie / TV']],
     ['partner_category.vtuber', 'VTuber', 'VTuber', ['VTuber', 'VTuber / Creator']],
-    ['partner_category.music', '음악·아티스트', 'Music & Artists', ['Music', 'Music / Artist']],
+    ['partner_category.music', '음악/아티스트', 'Music & Artists', ['Music', 'Music / Artist']],
     ['partner_category.game', '게임', 'Game', ['Game']],
-    ['partner_category.brand', '식품·브랜드', 'Food & Brands', ['Brand']],
+    ['partner_category.brand', '식품/브랜드', 'Food & Brands', ['Brand']],
   ]),
   ...buildTerms('region', [
     ['region.global', '글로벌', 'Global', ['Global']],
@@ -60,9 +60,9 @@ export const terms: TaxonomyTerm[] = [
   ]),
   ...buildTerms('collab_type', [
     ['collab_type.in_game_reward', '인게임 보상', 'In-game reward', ['In-Game Item', 'In-Game Reward']],
-    ['collab_type.map_stage', '맵·스테이지', 'Map & stage', ['Map', 'Map / Stage']],
+    ['collab_type.map_stage', '맵/스테이지', 'Map & stage', ['Map', 'Map / Stage']],
     ['collab_type.live_event', '라이브 이벤트', 'Live event', ['Live Event']],
-    ['collab_type.character_skin', '캐릭터·스킨', 'Character & skin', ['Skin', 'Character']],
+    ['collab_type.character_skin', '캐릭터/스킨', 'Character & skin', ['Skin', 'Character']],
     ['collab_type.music_track', '수록곡', 'Music track', ['Song']],
   ]),
 ];

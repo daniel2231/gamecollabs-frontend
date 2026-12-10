@@ -140,7 +140,7 @@ export function FeaturedManager({ properties, supported, kindOptions }: Props) {
       <div style={{ position: 'relative', maxWidth: 420 }}>
         <TextField.Root
           aria-label="추가할 작품 검색"
-          placeholder="추가할 작품 검색 (이름·별칭·slug)"
+          placeholder="추가할 작품 검색 (이름/별칭/slug)"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -162,8 +162,8 @@ export function FeaturedManager({ properties, supported, kindOptions }: Props) {
                 <Text size="2">
                   {p.name.ko}{' '}
                   <Text color="gray" size="1">
-                    {p.name.en} · 콜라보 {p.collabCount}
-                    {p.followerCount !== undefined && ` · 팔로워 ${p.followerCount}`}
+                    {p.name.en} / 콜라보 {p.collabCount}
+                    {p.followerCount !== undefined && ` / 팔로워 ${p.followerCount}`}
                   </Text>
                 </Text>
                 <Button
@@ -299,8 +299,8 @@ function FeaturedRow({ property: p, index, count, kindLabel, visibility, divider
             <div>
               <Text weight="medium">{p.name.ko}</Text>
               <Text as="div" size="1" color="gray">
-                {[p.name.en, p.name.original].filter(Boolean).join(' · ')}
-                {p.followerCount !== undefined && ` · 팔로워 ${p.followerCount}`}
+                {[p.name.en, p.name.original].filter(Boolean).join(' / ')}
+                {p.followerCount !== undefined && ` / 팔로워 ${p.followerCount}`}
               </Text>
             </div>
           </Flex>
@@ -309,7 +309,7 @@ function FeaturedRow({ property: p, index, count, kindLabel, visibility, divider
         <Table.Cell justify="end">
           {visibility === 'empty' ? (
             <Badge color="gray" variant="soft" title="콜라보가 없는 작품은 홈에 나오지 않습니다">
-              없음 · 홈에 안 보임
+              없음 / 홈에 안 보임
             </Badge>
           ) : (
             <Text className="ct-mono">{p.collabCount}</Text>

@@ -82,7 +82,7 @@ export default async function PropertyPage({ params }: Props) {
           <Flex wrap="wrap" gap="3">
             {[originalName(p)].filter(Boolean).map((n, i) => (
               <Text key={i} color="gray" size="3">
-                {i > 0 && <span aria-hidden="true">· </span>}
+                {i > 0 && <span aria-hidden="true">/ </span>}
                 {n}
               </Text>
             ))}

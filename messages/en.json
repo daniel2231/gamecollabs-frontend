@@ -3,7 +3,7 @@
     "collabCount": "{count, plural, one {# collab} other {# collabs}}",
     "loading": "Loading…",
     "name": "GameCollabs",
-    "description": "Track game collaborations and crossover events: which anime, films, characters and brands teamed up with which games, when, and how. Hand-reviewed from public sources.",
+    "description": "Which anime, films, characters and brands have teamed up with which games, and when, with links to the sources.",
     "nav": {
       "main": "Main menu",
       "collabs": "Collabs",
@@ -75,8 +75,8 @@
       "ending": "Ending soon"
     },
     "empty": {
-      "upcoming": "No upcoming collabs with a start date.",
-      "ending": "No ongoing collabs with an announced end date."
+      "upcoming": "No upcoming collabs with a confirmed start date yet.",
+      "ending": "None of the ongoing collabs has an announced end date yet."
     }
   },
   "List": {
@@ -93,10 +93,10 @@
       "platform": "{label} game collabs",
       "collab_type": "{label} collabs"
     },
-    "landingDescription": "{title}: {count, plural, one {# record} other {# records}} compiled from public sources and reviewed by hand, sorted by start date.",
+    "landingDescription": "{title}: {count, plural, one {# collab} other {# collabs}}, sorted by start date.",
     "copyLink": "Copy filter link",
     "copied": "Copied",
-    "copyFailed": "Couldn't copy — use the address bar",
+    "copyFailed": "Couldn't copy. Copy it from the address bar instead.",
     "phaseTabs": "Status",
     "filters": "Filters",
     "reset": "Reset",
@@ -109,7 +109,7 @@
     },
     "showMore": "+ {count} more",
     "showLess": "Show less",
-    "hierarchyHint": "Parents include their sub-items.",
+    "hierarchyHint": "Picking a parent also covers everything under it.",
     "selectedInside": "{count} selected",
     "expandChildren": "Show items under {label}",
     "collapseChildren": "Hide items under {label}",
@@ -193,7 +193,7 @@
     },
     "copyLink": "Copy link",
     "copied": "Copied",
-    "copyFailed": "Couldn't copy — use the address bar",
+    "copyFailed": "Couldn't copy. Copy it from the address bar instead.",
     "report": "Report issue",
     "related": "Related collabs",
     "relation": {
@@ -205,7 +205,7 @@
     "meta": {
       "title": "{title} Collab",
       "titleYear": "{title} Collab ({year})",
-      "descriptionFallback": "Dates, what the collab adds, the companies involved and official sources, checked by hand.",
+      "descriptionFallback": "Dates, what’s included, who’s involved, and links to the official sources.",
       "page": "Web page",
       "markdownNote": "Markdown copy of the page for AI tools and readers. Sources are linked below; dates not announced are left blank."
     }
@@ -230,7 +230,7 @@
   },
   "Properties": {
     "title": "Browse by IP",
-    "description": "Notable IPs that have taken part in game collabs. Pick one to see all of its collabs.",
+    "description": "Notable IPs from game collabs. Pick one to see all its collabs.",
     "empty": "No IPs to show yet."
   },
   "Company": {
@@ -257,9 +257,9 @@
   "Report": {
     "open": "Report issue",
     "dialogTitle": "Report an issue",
-    "dialogDescription": "Tell us what is wrong or missing on “{title}”. We check the sources before fixing it.",
+    "dialogDescription": "Spotted something wrong or missing on “{title}”? Let us know and we’ll fix it after checking the sources.",
     "pageTitle": "Submit a collab",
-    "pageDescription": "Know a game × IP collab we haven’t listed yet? Send us the link and we’ll add it once we’ve checked the public sources.",
+    "pageDescription": "Know a collab we’re missing? Send us the link and we’ll add it once we’ve checked it.",
     "url": {
       "tip": "Source link",
       "correction": "Supporting link",
@@ -287,7 +287,7 @@
     },
     "required": "(required)",
     "optional": "(optional)",
-    "privacy": "We don’t ask for your name or contact details. To prevent abuse we only keep a hash of your IP address.",
+    "privacy": "No name or contact details needed. To stop spam and abuse, we only keep a hashed version of your IP address.",
     "submit": "Send",
     "cancel": "Cancel",
     "close": "Close",
@@ -295,25 +295,25 @@
     "sent": {
       "tip": "Thanks! We’ll check the sources and add it.",
       "correction": "Thanks! We’ll check it and fix the page.",
-      "feedback": "Thanks for the feedback! We read every message."
+      "feedback": "Got it, thanks for the feedback!"
     },
     "fieldError": {
       "required": "This field is required.",
       "invalid_url": "Enter an address starting with http:// or https://.",
       "too_short": "Please add a bit more detail (5+ characters).",
-      "too_long": "This is too long."
+      "too_long": "That’s too long. Please shorten it."
     },
     "error": {
       "invalid": "Please check what you entered.",
-      "rate_limited": "Too many reports. Please try again in an hour.",
+      "rate_limited": "You’ve sent a lot in a short time. Please try again in an hour.",
       "bot_check": "The bot check failed. Please try again.",
       "not_found": "We couldn’t find this collab. Please reload the page.",
       "unknown": "We couldn’t send your report. Please try again shortly.",
-      "login_required": "Only signed-in members can send feedback. Please sign in again."
+      "login_required": "You’ve been signed out. Sign in again to send feedback."
     },
     "feedbackOpen": "Send feedback",
     "feedbackTitle": "Send feedback",
-    "feedbackDescription": "Tell us what was confusing or broken, or what you wish the site could do. We read every message.",
+    "feedbackDescription": "Ran into a bug, or wish the site did something it doesn’t? Tell us.",
     "feedbackPageTitle": "Send feedback",
     "category": {
       "label": "What kind of feedback?",
@@ -321,9 +321,9 @@
       "suggestion": "Suggestion",
       "other": "Other"
     },
-    "privacyFeedback": "We don’t ask for an email address or other contact details. Your member account and the page you sent this from are recorded, and to prevent abuse we only keep a hash of your IP address.",
+    "privacyFeedback": "We don’t ask for an email or other contact details. Your account and the page you sent this from are recorded, and to stop spam we only keep a hashed version of your IP address.",
     "againFeedback": "Send more feedback",
-    "feedbackLoginRequired": "Only members signed in with Discord can send feedback. You’ll come back to this page after signing in.",
+    "feedbackLoginRequired": "Sign in with Discord to send feedback. We’ll bring you right back here.",
     "feedbackLogin": "Sign in to send feedback"
   },
   "Stats": {
@@ -334,7 +334,7 @@
     "yearLeadPlanned": "{count, plural, one {# game × IP collab} other {# game × IP collabs}} announced to start in {year}, counted by month, category and the games and IPs involved.",
     "metaDescription": "Statistics on {count, plural, one {# game × IP collab} other {# game × IP collabs}}: monthly and yearly trends, partner categories such as anime, webtoons and brands, and the games, IPs and companies with the most collabs.",
     "yearMetaDescription": "{count, plural, one {# game collab} other {# game collabs}} that started in {year}: monthly trend, partner categories, and the games, IPs and companies with the most collabs.",
-    "ogSubtitle": "{count, plural, one {# collab} other {# collabs}} · {range}",
+    "ogSubtitle": "{count, plural, one {# collab} other {# collabs}} / {range}",
     "breadcrumb": "Statistics",
     "years": {
       "label": "Year",
@@ -384,10 +384,10 @@
     },
     "method": {
       "collectionStart": "We started collecting in April 2026. Collabs that started before then are only partly covered.",
-      "published": "Only collabs we have reviewed and published are counted.",
+      "published": "Only published collabs are counted.",
       "start": "The monthly trend uses each collab's start date. A year's statistics count only collabs that started that year.",
       "multi": "A collab can fall under several categories, regions or platforms, so shares can add up to more than 100%. Several partners of the same category count once for that category.",
-      "coverage": "These figures describe the collabs in this tracker, not the whole industry.",
+      "coverage": "These numbers only cover collabs on this site, not the whole industry.",
       "report": "Report a missing collab",
       "yearLinks": "Category links list every collab running that year, so the list can show more than the count here."
     },
@@ -410,7 +410,7 @@
   },
   "Changelog": {
     "title": "Changelog",
-    "description": "New features and changes to GameCollabs, by version.",
+    "description": "What’s new and what’s changed in GameCollabs.",
     "empty": "No changelog entries yet."
   },
   "Member": {
@@ -426,7 +426,7 @@
     "saveLimit": "You can save up to 500 collabs.",
     "login": {
       "title": "Sign in",
-      "description": "Sign in with your Discord account to save the collabs you care about and find them again in one place.",
+      "description": "Sign in with Discord to save the collabs you’re interested in and come back to them anytime.",
       "privacy": "We only receive your Discord username and avatar. Not your email, servers or messages.",
       "signedIn": "You’re signed in as {name}.",
       "errors": {
@@ -458,7 +458,7 @@
     "followFailed": "Couldn’t follow. Please try again.",
     "followLimit": "You can follow up to 200 properties and companies.",
     "feedPage": {
-      "description": "Collabs of the properties and companies you follow, newest first.",
+      "description": "Collabs from the properties and companies you follow, newest first.",
       "following": "Following",
       "noFollows": "You don’t follow any properties or companies yet.",
       "empty": "No collabs yet for what you follow.",

@@ -85,7 +85,7 @@ export function ColumnChart({ label, columns, caption }: { label: string; column
                     <strong>{t('count', { count: c.count })}</strong>
                     <span>
                       {c.label}
-                      {c.state === 'future' && ` · ${t('planned')}`}
+                      {c.state === 'future' && ` / ${t('planned')}`}
                     </span>
                   </span>
                 </span>

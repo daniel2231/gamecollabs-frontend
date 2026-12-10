@@ -133,7 +133,7 @@ type FormState = ReturnType<typeof initialState>;
 
 /** 수집기가 바꾼 항목 이름(편집기 안내용) */
 function appliedFields(a: FollowUpApplied): string[] {
-  return [a.period && '기간', a.i18n && '제목·요약', a.contentTba !== null && '내용 미발표 표시'].filter((f): f is string => Boolean(f));
+  return [a.period && '기간', a.i18n && '제목/요약', a.contentTba !== null && '내용 미발표 표시'].filter((f): f is string => Boolean(f));
 }
 
 export function CollabEditor({ collab, trees, entities, locale }: Props) {
@@ -179,7 +179,7 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
       { ok: hasSource, label: '출처 1개 이상', blocking: true },
       { ok: required, label: required ? '필수 필드' : '필수 필드 누락', blocking: true },
       { ok: unresolved.length === 0, label: unresolved.length ? `분류 매핑 ${unresolved.length}건 미해결` : '분류 매핑', blocking: true },
-      { ok: Boolean(form.en.summary.trim() && form.en.title.trim() && form.ko.summary.trim()), label: '한·영 제목·요약', blocking: true },
+      { ok: Boolean(form.en.summary.trim() && form.en.title.trim() && form.ko.summary.trim()), label: '한/영 제목/요약', blocking: true },
       // 현재 커버를 모르면(undefined) 판단하지 않는다
       ...(form.cover === undefined ? [] : [{ ok: Boolean(form.cover), label: form.cover ? '커버 이미지' : '커버 이미지 없음', blocking: false }]),
     ];
@@ -308,12 +308,12 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
                   {ORIGIN_LABEL[collab.origin.type]}
                   {collab.origin.runId && (
                     <>
-                      {' · run '}
+                      {' / run '}
                       <span className="ct-mono">{collab.origin.runId}</span>
                     </>
                   )}
-                  {collab.origin.confidence !== null && ` · 신뢰도 ${collab.origin.confidence.toFixed(2)}`}
-                  {' · '}
+                  {collab.origin.confidence !== null && ` / 신뢰도 ${collab.origin.confidence.toFixed(2)}`}
+                  {' / '}
                   <span className="ct-mono">rev {rev}</span>
                 </Text>
               )}
@@ -409,7 +409,7 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
           </Callout.Icon>
           <Flex wrap="wrap" align="center" gap="3" style={{ gridColumn: '2' }}>
             <Callout.Text style={{ flex: '1 1 300px' }}>
-              수집기가 {collab.followUp.applied.at.slice(0, 10)}에 <strong>{appliedFields(collab.followUp.applied).join('·')}</strong>을(를) 바꿨습니다. 아직
+              수집기가 {collab.followUp.applied.at.slice(0, 10)}에 <strong>{appliedFields(collab.followUp.applied).join('/')}</strong>을(를) 바꿨습니다. 아직
               확인하지 않았습니다.
             </Callout.Text>
             <Button asChild size="1" variant="soft">
@@ -473,7 +473,7 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
       <Card size="3">
         {/* 넓은 화면에서는 짧은 구역끼리 두 열로 나란히 놓는다(.ct-editor-form의 grid-area) */}
         <div className="ct-editor-form">
-          <FormSection title="제목·slug" area="title">
+          <FormSection title="제목/slug" area="title">
             <div className="ct-two">
               <Text as="label" className="ct-field">
                 <span className="ct-label">한국어 제목 *</span>
@@ -604,7 +604,7 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
             <PeriodFields period={form.period} onChange={(period) => setForm({ period })} />
             <Text as="label" size="2" className="ct-check" mt="3">
               <Checkbox checked={form.contentTba} onCheckedChange={(checked) => setForm({ contentTba: checked === true })} />
-              콜라보 내용 미발표 — 아이템·스킨·이벤트 등이 아직 안 나왔으면 켭니다. 수집기가 다시 확인합니다.
+              콜라보 내용 미발표 — 아이템/스킨/이벤트 등이 아직 안 나왔으면 켭니다. 수집기가 다시 확인합니다.
             </Text>
           </FormSection>
 
@@ -665,7 +665,7 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
             </div>
           </FormSection>
 
-          <FormSection area="venues" title="장소" hint="오프라인 콜라보만. 이름은 한·영 필수, 주소는 공식 표기 그대로">
+          <FormSection area="venues" title="장소" hint="오프라인 콜라보만. 이름은 한/영 필수, 주소는 공식 표기 그대로">
             <VenuesEditor rows={form.venues} errors={error?.fields} onChange={(venues) => setForm({ venues })} />
             {fieldError('venues')}
           </FormSection>
@@ -844,7 +844,7 @@ function SourcesEditor({ rows, status, onChange }: { rows: SourceRow[]; status: 
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeaderCell width="48px">주</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell minWidth="280px">URL · 제목 · 발행처</Table.ColumnHeaderCell>
+            <Table.ColumnHeaderCell minWidth="280px">URL / 제목 / 발행처</Table.ColumnHeaderCell>
             <Table.ColumnHeaderCell width="120px">유형</Table.ColumnHeaderCell>
             <Table.ColumnHeaderCell width="80px">상태</Table.ColumnHeaderCell>
             <Table.ColumnHeaderCell width="160px">확인일</Table.ColumnHeaderCell>
@@ -937,8 +937,8 @@ function VenuesEditor({ rows, errors, onChange }: { rows: VenueRow[]; errors?: R
         <Table.Root variant="surface" size="1" style={{ overflowX: 'auto' }}>
           <Table.Header>
             <Table.Row>
-              <Table.ColumnHeaderCell minWidth="240px">이름 (한국어 · 영어)</Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell minWidth="280px">주소 · 장소 페이지</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell minWidth="240px">이름 (한국어 / 영어)</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell minWidth="280px">주소 / 장소 페이지</Table.ColumnHeaderCell>
               <Table.ColumnHeaderCell width="48px">
                 <VisuallyHidden>삭제</VisuallyHidden>
               </Table.ColumnHeaderCell>

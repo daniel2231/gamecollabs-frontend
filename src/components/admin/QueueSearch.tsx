@@ -39,7 +39,7 @@ export function QueueSearch({ q, scopeLabel }: { q: string; scopeLabel: string }
         type="search"
         size="2"
         aria-label={`${scopeLabel}에서 검색`}
-        placeholder={`${scopeLabel}에서 제목·작품·회사 검색`}
+        placeholder={`${scopeLabel}에서 제목/작품/회사 검색`}
         value={value}
         maxLength={100}
         enterKeyHint="search"
