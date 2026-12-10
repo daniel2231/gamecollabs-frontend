@@ -57,7 +57,7 @@ export function MembersBoard({ stats, list, q, status, paged }: Props) {
       )}
       {list === 'forbidden' ? (
         <Callout.Root color="gray" size="1">
-          <Callout.Text>회원 목록과 차단·삭제는 관리자(admin)만 쓸 수 있습니다.</Callout.Text>
+          <Callout.Text>회원 목록과 차단/삭제는 관리자(admin)만 쓸 수 있습니다.</Callout.Text>
         </Callout.Root>
       ) : typeof list === 'string' ? (
         <Callout.Root color="red" size="1" role="alert">
@@ -139,7 +139,7 @@ function StatsPanel({ stats }: { stats: MemberStats }) {
         </Card>
         <Card size="2">
           <Text as="div" size="2" weight="medium" mb="2">
-            많이 팔로우된 작품·회사
+            많이 팔로우된 작품/회사
           </Text>
           {stats.topFollowed.length === 0 ? (
             <Text size="2" color="gray">
@@ -222,7 +222,7 @@ function MemberTable({ list, q, status, paged }: { list: MemberList; q: string; 
       </Flex>
       <Text size="1" color="gray">
         {q ? `“${q}” 검색 결과 ` : ''}
-        {list.total.toLocaleString('ko-KR')}명{paged ? ' · 이어서 보는 중' : ''}
+        {list.total.toLocaleString('ko-KR')}명{paged ? ' / 이어서 보는 중' : ''}
       </Text>
       {error && (
         <Callout.Root color="red" size="1" role="alert">
@@ -261,7 +261,7 @@ function MemberTable({ list, q, status, paged }: { list: MemberList; q: string; 
                         )}
                       </Text>
                       <Text size="1" color="gray" className="ct-mono">
-                        @{m.username} · {m.discordId}
+                        @{m.username} / {m.discordId}
                       </Text>
                     </Flex>
                   </Flex>

@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   if (!(file instanceof File)) return fail(422, 'validation_failed', '이미지 파일이 없습니다');
   if (file.size > MAX_BYTES) return fail(413, 'too_large', '이미지가 너무 큽니다(4MB 이하)');
   const type = sniff(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
-  if (!type) return fail(415, 'unsupported_type', 'JPEG·PNG·WebP 이미지만 올릴 수 있습니다');
+  if (!type) return fail(415, 'unsupported_type', 'JPEG/PNG/WebP 이미지만 올릴 수 있습니다');
   const width = sizeSchema.safeParse(form?.get('width'));
   const height = sizeSchema.safeParse(form?.get('height'));
   if (!width.success || !height.success) return fail(422, 'validation_failed', '이미지 크기 정보가 올바르지 않습니다');

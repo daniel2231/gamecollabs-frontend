@@ -23,7 +23,7 @@ export function ChangelogManager({ entries }: { entries: AdminChangelogEntry[] }
             변경 내역
           </Heading>
           <Text size="2" color="gray">
-            공개한 항목만 사이트의 변경 내역 페이지에 최신순(날짜 → 작성 순)으로 보입니다. 본문은 마크다운이며 한국어·영어 모두 필요합니다.
+            공개한 항목만 사이트의 변경 내역 페이지에 최신순(날짜 → 작성 순)으로 보입니다. 본문은 마크다운이며 한국어/영어 모두 필요합니다.
           </Text>
         </Flex>
         <Flex gap="2">

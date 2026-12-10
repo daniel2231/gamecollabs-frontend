@@ -98,7 +98,7 @@ export function EntityCombobox({ kind, label, value, onChange, kindOptions, inva
         aria-autocomplete="list"
         aria-invalid={invalid || undefined}
         aria-activedescendant={expanded ? `${listId}-${active}` : undefined}
-        placeholder={`${noun} 이름·별칭으로 검색`}
+        placeholder={`${noun} 이름/별칭으로 검색`}
         value={query}
         color={invalid ? 'red' : undefined}
         onChange={(e) => {
@@ -146,14 +146,14 @@ export function EntityCombobox({ kind, label, value, onChange, kindOptions, inva
                     {o.name.en && o.name.en !== o.name.ko && (
                       <Text weight="regular" color="gray">
                         {' '}
-                        · {o.name.en}
+                        / {o.name.en}
                       </Text>
                     )}
                   </Text>
                   <Text size="1" color="gray">
                     <span className="ct-mono">{o.slug}</span>
-                    {o.matchedAlias && ` · 별칭 “${o.matchedAlias}” 일치`}
-                    {` · 콜라보 ${o.collabCount}`}
+                    {o.matchedAlias && ` / 별칭 “${o.matchedAlias}” 일치`}
+                    {` / 콜라보 ${o.collabCount}`}
                   </Text>
                 </>
               )}

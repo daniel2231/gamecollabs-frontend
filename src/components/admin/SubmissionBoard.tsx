@@ -66,8 +66,8 @@ export function SubmissionBoard({ status, kind, category, items, counts }: Props
           제보
         </Heading>
         <Text size="2" color="gray">
-          방문자가 보낸 오류 제보(발행된 콜라보), 새 콜라보 제보, 사이트 피드백입니다. 미처리: 오류 제보 {counts.correction}건 · 새 콜라보{' '}
-          {counts.tip}건 · 피드백 {counts.feedback}건
+          방문자가 보낸 오류 제보(발행된 콜라보), 새 콜라보 제보, 사이트 피드백입니다. 미처리: 오류 제보 {counts.correction}건 / 새 콜라보{' '}
+          {counts.tip}건 / 피드백 {counts.feedback}건
         </Text>
       </Flex>
       <TabNav.Root>
@@ -158,7 +158,7 @@ function SubmissionCard({ item }: { item: Submission }) {
               )}
               <Text size="1" color="gray" className="ct-mono">
                 {item.createdAt.slice(0, 16).replace('T', ' ')}
-                {item.locale && ` · ${item.locale}`}
+                {item.locale && ` / ${item.locale}`}
               </Text>
             </Flex>
             {c ? (

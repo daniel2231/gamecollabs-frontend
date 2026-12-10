@@ -41,7 +41,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[l
         <Flex direction="column" gap="2" className="ct-admin-nav-foot">
           <Text size="1" color="gray">
             {session.name ?? session.login}
-            {devBypassEnabled() && ' · 인증 생략(개발)'}
+            {devBypassEnabled() && ' / 인증 생략(개발)'}
           </Text>
           <Flex gap="2" wrap="wrap">
             <Button asChild size="1" variant="soft" color="gray">

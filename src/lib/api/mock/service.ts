@@ -855,7 +855,7 @@ function matches(e: DbProperty | DbCompany, q: string): string | null | false {
 
 function assertEntityInput(kind: EntityKind, input: EntityInput, selfId?: string) {
   const fields: Record<string, string> = {};
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(input.slug)) fields.slug = 'slug는 소문자·숫자·하이픈만';
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(input.slug)) fields.slug = 'slug는 소문자/숫자/하이픈만';
   if (entityList(kind).some((e) => e.slug === input.slug && e.id !== selfId)) fields.slug = '이미 있는 slug';
   if (!input.name.ko.trim()) fields['name.ko'] = '한국어 이름이 필요합니다';
   if (kind === 'property' && !termByKey().has(input.category ?? '')) fields.category = '분류를 선택하세요';
@@ -1160,7 +1160,7 @@ export const mockAdminApi: AdminApi = {
     const map = termByKey();
     const fields: Record<string, string> = {};
     if (!input.key.startsWith(`${input.taxonomy}.`)) fields.key = `키는 ${input.taxonomy}. 으로 시작해야 합니다`;
-    if (!/^[a-z_]+(\.[a-z0-9_]+)+$/.test(input.key)) fields.key = '소문자·숫자·밑줄과 점만 사용';
+    if (!/^[a-z_]+(\.[a-z0-9_]+)+$/.test(input.key)) fields.key = '소문자/숫자/밑줄과 점만 사용';
     if (map.has(input.key)) fields.key = '이미 있는 키';
     const parent = input.parent ? map.get(input.parent) : null;
     if (input.parent && (!parent || parent.taxonomy !== input.taxonomy)) fields.parent = '같은 분류의 키를 고르세요';

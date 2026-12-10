@@ -140,7 +140,7 @@ function AddTermDialog({ taxonomy, terms, onClose }: { taxonomy: Taxonomy; terms
               </Select.Root>
             </div>
             <Text as="label" className="ct-field">
-              <span className="ct-label">키 이름 (소문자·숫자·밑줄)</span>
+              <span className="ct-label">키 이름 (소문자/숫자/밑줄)</span>
               <TextField.Root className="ct-mono" required pattern="[a-z0-9_]+" value={form.suffix} onChange={(e) => setForm({ ...form, suffix: e.target.value })}>
                 <TextField.Slot>
                   <Text size="1" color="gray" className="ct-mono">
@@ -161,7 +161,7 @@ function AddTermDialog({ taxonomy, terms, onClose }: { taxonomy: Taxonomy; terms
               </Text>
             </div>
             <Text as="label" className="ct-field">
-              <span className="ct-label">기존 표기 (쉼표 구분, 이관·입력 정규화에 사용)</span>
+              <span className="ct-label">기존 표기 (쉼표 구분, 이관/입력 정규화에 사용)</span>
               <TextField.Root value={form.legacy} onChange={(e) => setForm({ ...form, legacy: e.target.value })} />
             </Text>
             {error && !error.fields?.key && (
