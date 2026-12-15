@@ -168,6 +168,7 @@
     "summary": "요약",
     "venues": "장소",
     "videos": "영상",
+    "gallery": {"label": "미디어", "previous": "이전", "next": "다음", "show": "{n}번째 미디어 보기"},
     "playVideo": "영상 재생",
     "watchOnYoutube": "유튜브에서 보기",
     "summaryEmpty": "아직 요약이 없습니다.",

@@ -30,7 +30,10 @@ describe('youtube urls', () => {
   it('builds privacy-mode embed, watch and thumbnail urls', () => {
     expect(isYoutubeId(ID)).toBe(true);
     expect(isYoutubeId('../x')).toBe(false);
-    expect(youtubeEmbedUrl(ID)).toBe(`https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0`);
+    expect(youtubeEmbedUrl(ID)).toBe(`https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1`);
+    expect(youtubeEmbedUrl(ID, { origin: 'https://x.test' })).toBe(
+      `https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fx.test`,
+    );
     expect(youtubeWatchUrl(ID)).toBe(`https://www.youtube.com/watch?v=${ID}`);
     expect(youtubeThumbnailUrl(ID)).toBe(`https://i.ytimg.com/vi/${ID}/hqdefault.jpg`);
   });
