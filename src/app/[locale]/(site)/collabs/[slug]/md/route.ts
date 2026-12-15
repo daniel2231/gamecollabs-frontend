@@ -52,6 +52,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/[locale]/col
         platform: t('labels.platform'),
         type: t('labels.type'),
         venues: t('venues'),
+        videos: t('videos'),
         parties: t('parties'),
         companies: t('companies'),
         sources: t('sources'),

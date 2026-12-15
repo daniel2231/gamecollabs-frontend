@@ -29,6 +29,7 @@ const collab = (over: Partial<CollabDetail> = {}): CollabDetail => ({
   ],
   sources: [{ url: 'https://official.test/news', title: 't', publisher: 'p', type: 'official', isPrimary: true, accessedAt: '2026-09-20' }],
   venues: [],
+  videos: [],
   related: [],
   updatedAt: '2026-10-02T00:00:00.000Z',
   ...over,

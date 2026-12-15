@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PhaseBadge } from '@/components/collab/PhaseBadge';
+import { YouTubeEmbed } from '@/components/collab/YouTubeEmbed';
 import { BookmarkButton } from '@/components/member/BookmarkButton';
 import { ReportDialog } from '@/components/report/ReportDialog';
 import { Breadcrumb } from '@/components/site/Breadcrumb';
@@ -19,6 +20,7 @@ import { LIST_PATH } from '@/lib/filters';
 import { landingPath } from '@/lib/landing';
 import { alternatesFor, clampDescription, collabSearchTitle, openGraphFor } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
+import { youtubeWatchUrl } from '@/lib/youtube';
 import type { CollabDetail, FacetParam, TermRef } from '@/schema';
 
 type Props = PageProps<'/[locale]/collabs/[slug]'>;
@@ -219,6 +221,30 @@ export default async function CollabDetailPage({ params }: Props) {
                   </Text>
                 )}
               </Section>
+
+              {collab.videos.length > 0 && (
+                <Section title={t('videos')}>
+                  <Flex direction="column" gap="5">
+                    {collab.videos.map((v) => (
+                      <figure key={v.youtubeId} style={{ margin: 0 }}>
+                        <YouTubeEmbed id={v.youtubeId} title={v.title ?? collab.title} playLabel={t('playVideo')} />
+                        <Flex justify="between" align="baseline" gap="3" wrap="wrap" mt="2">
+                          {v.title ? (
+                            <Text size="2" weight="medium" asChild>
+                              <figcaption>{v.title}</figcaption>
+                            </Text>
+                          ) : (
+                            <span />
+                          )}
+                          <RadixLink href={youtubeWatchUrl(v.youtubeId)} target="_blank" rel="noopener noreferrer" size="1" color="gray">
+                            {t('watchOnYoutube')} ↗
+                          </RadixLink>
+                        </Flex>
+                      </figure>
+                    ))}
+                  </Flex>
+                </Section>
+              )}
 
               {collab.venues.length > 0 && (
                 <Section title={t('venues')}>

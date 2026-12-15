@@ -1,3 +1,4 @@
+import { youtubeWatchUrl } from '@/lib/youtube';
 import type { CollabDetail, CompanyRole, PartyRef, SourceType } from '@/schema';
 
 /** 화면 문구(언어별 메시지)를 그대로 받는다. 마크다운 사본은 HTML 페이지와 같은 낱말을 쓴다 */
@@ -19,6 +20,7 @@ export type CollabMarkdownText = {
     platform: string;
     type: string;
     venues: string;
+    videos: string;
     parties: string;
     companies: string;
     sources: string;
@@ -81,6 +83,12 @@ export function collabMarkdown(collab: CollabDetail, { base, locale, text }: { b
   if (collab.companies.length) {
     out.push(`## ${L.companies}`, '');
     for (const c of collab.companies) out.push(`- ${link(c.name.value, page(`/companies/${c.slug}`))} — ${text.companyRole(c.role)}`);
+    out.push('');
+  }
+
+  if (collab.videos.length) {
+    out.push(`## ${L.videos}`, '');
+    for (const v of collab.videos) out.push(`- ${link(v.title ?? collab.title, youtubeWatchUrl(v.youtubeId))}`);
     out.push('');
   }
 

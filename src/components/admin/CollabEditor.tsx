@@ -35,6 +35,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { adminPeriodLabel, FOLLOW_UP_REASON_HINT, FOLLOW_UP_REASON_LABEL } from '@/lib/followup';
 import type { TermNode } from '@/lib/taxonomy';
 import { flatten } from '@/lib/taxonomy';
+import { youtubeIdOf, youtubeThumbnailUrl, youtubeWatchUrl } from '@/lib/youtube';
 import {
   COMPANY_ROLES,
   CONDITIONAL_DEFAULT_DAYS,
@@ -77,6 +78,7 @@ const ORIGIN_LABEL = { manual: '수동', gpt: 'GPT 수집', agent: '에이전트
 
 type SourceRow = CollabInput['sources'][number] & { key: string };
 type VenueRow = { key: string; ko: string; en: string; address: string; url: string };
+type VideoRow = { key: string; link: string; ko: string; en: string };
 type CompanyRow = { key: string; entity: EntityChoice | null; role: CompanyRole };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -91,6 +93,8 @@ const blankSource = (primary: boolean): SourceRow => ({
 });
 
 const blankVenue = (): VenueRow => ({ key: crypto.randomUUID(), ko: '', en: '', address: '', url: '' });
+const blankVideo = (): VideoRow => ({ key: crypto.randomUUID(), link: '', ko: '', en: '' });
+const filledVideo = (v: VideoRow) => [v.link, v.ko, v.en].some((x) => x.trim());
 
 function initialState(collab: AdminCollab | null, entities: Record<string, EntityChoice>) {
   const party = (role: 'host' | 'partner') => {
@@ -125,6 +129,12 @@ function initialState(collab: AdminCollab | null, entities: Record<string, Entit
       en: v.name.en,
       address: v.address ?? '',
       url: v.url ?? '',
+    })),
+    videos: (collab?.videos ?? []).map<VideoRow>((v) => ({
+      key: crypto.randomUUID(),
+      link: youtubeWatchUrl(v.youtubeId),
+      ko: v.title?.ko ?? '',
+      en: v.title?.en ?? '',
     })),
   };
 }
@@ -193,6 +203,11 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
     const venues = form.venues
       .filter((v) => [v.ko, v.en, v.address, v.url].some((x) => x.trim()))
       .map((v) => ({ name: { ko: v.ko.trim(), en: v.en.trim() }, address: v.address.trim() || null, url: v.url.trim() || null }));
+    // 링크는 영상 ID로 바꿔 보낸다. 유튜브 링크가 아니면 그대로 보내 검증 오류로 알린다. 제목은 한·영 모두 비우면 없음(null)
+    const videos = form.videos.filter(filledVideo).map((v) => ({
+      youtubeId: youtubeIdOf(v.link) ?? v.link.trim(),
+      title: v.ko.trim() || v.en.trim() ? { ko: v.ko.trim(), en: v.en.trim() } : null,
+    }));
     const hasPrimary = sources.some((s) => s.isPrimary);
     return {
       slug: form.slug.trim(),
@@ -211,6 +226,8 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
       ...(coverTouched || !collab ? { cover: form.cover ?? null } : {}),
       // 백엔드가 현재 장소를 주지 않았으면(undefined) 사람이 입력했을 때만 보낸다
       ...(!collab || collab.venues !== undefined || venues.length > 0 ? { venues } : {}),
+      // 백엔드가 현재 영상을 주지 않았으면(undefined) 사람이 입력했을 때만 보낸다
+      ...(!collab || collab.videos !== undefined || videos.length > 0 ? { videos } : {}),
       // 백엔드가 현재 값을 주지 않았으면(undefined) 켰을 때만 보낸다
       ...(!collab || collab.contentTba !== undefined || form.contentTba ? { contentTba: form.contentTba } : {}),
     };
@@ -665,6 +682,11 @@ export function CollabEditor({ collab, trees, entities, locale }: Props) {
             </div>
           </FormSection>
 
+          <FormSection area="videos" title="영상" hint="게임·파트너 공식 채널의 유튜브 영상만(PV, 트레일러, 발표). 제목은 비우거나 한/영 모두">
+            <VideosEditor rows={form.videos} errors={error?.fields} onChange={(videos) => setForm({ videos })} />
+            {fieldError('videos')}
+          </FormSection>
+
           <FormSection area="venues" title="장소" hint="오프라인 콜라보만. 이름은 한/영 필수, 주소는 공식 표기 그대로">
             <VenuesEditor rows={form.venues} errors={error?.fields} onChange={(venues) => setForm({ venues })} />
             {fieldError('venues')}
@@ -980,6 +1002,94 @@ function VenuesEditor({ rows, errors, onChange }: { rows: VenueRow[]; errors?: R
       <div>
         <Button variant="soft" color="gray" size="2" onClick={() => onChange([...rows, blankVenue()])} disabled={rows.length >= 20}>
           <PlusIcon /> 장소 추가
+        </Button>
+      </div>
+    </Flex>
+  );
+}
+
+function VideosEditor({ rows, errors, onChange }: { rows: VideoRow[]; errors?: Record<string, string>; onChange: (rows: VideoRow[]) => void }) {
+  const update = (key: string, patch: Partial<VideoRow>) => onChange(rows.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+  // 저장 때 빈 줄을 빼므로, 오류 경로의 번호는 내용이 있는 줄 기준이다
+  const filled = rows.filter(filledVideo).map((r) => r.key);
+  const rowErrors = (key: string) => {
+    const i = filled.indexOf(key);
+    if (i < 0 || !errors) return [];
+    return Object.entries(errors).flatMap(([path, message]) => (path.startsWith(`videos.${i}.`) ? [message] : []));
+  };
+  return (
+    <Flex direction="column" gap="3">
+      {rows.length > 0 && (
+        <Table.Root variant="surface" size="1" style={{ overflowX: 'auto' }}>
+          <Table.Header>
+            <Table.Row>
+              <Table.ColumnHeaderCell width="120px">미리보기</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell minWidth="260px">유튜브 링크</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell minWidth="220px">제목 (한국어 / 영어, 선택)</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell width="48px">
+                <VisuallyHidden>삭제</VisuallyHidden>
+              </Table.ColumnHeaderCell>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {rows.map((r, i) => {
+              const id = youtubeIdOf(r.link);
+              const invalid = Boolean(r.link.trim()) && !id;
+              const messages = rowErrors(r.key);
+              return (
+                <Table.Row key={r.key} align="center">
+                  <Table.Cell>
+                    {id ? (
+                      <a href={youtubeWatchUrl(id)} target="_blank" rel="noopener noreferrer" aria-label={`영상 ${i + 1} 유튜브에서 보기`}>
+                        <img src={youtubeThumbnailUrl(id)} alt="" width={112} height={63} style={{ display: 'block', objectFit: 'cover', border: '1px solid var(--ct-line)' }} />
+                      </a>
+                    ) : (
+                      <Text size="1" color="gray">
+                        —
+                      </Text>
+                    )}
+                  </Table.Cell>
+                  <Table.Cell>
+                    <Flex direction="column" gap="1">
+                      <TextField.Root
+                        size="1"
+                        type="url"
+                        className="ct-mono"
+                        placeholder="https://www.youtube.com/watch?v=…"
+                        aria-label={`영상 ${i + 1} 유튜브 링크`}
+                        aria-invalid={invalid || undefined}
+                        color={invalid ? 'red' : undefined}
+                        value={r.link}
+                        onChange={(e) => update(r.key, { link: e.target.value })}
+                      />
+                      {invalid && <span className="ct-error-text">유튜브 영상 링크가 아닙니다(watch, youtu.be, shorts, embed, live 링크)</span>}
+                      {messages.map((m) => (
+                        <span key={m} className="ct-error-text" role="alert">
+                          {m}
+                        </span>
+                      ))}
+                    </Flex>
+                  </Table.Cell>
+                  <Table.Cell>
+                    <Flex direction="column" gap="1">
+                      <TextField.Root size="1" placeholder="한국어 제목 (예: 콜라보 PV)" aria-label={`영상 ${i + 1} 한국어 제목`} value={r.ko} onChange={(e) => update(r.key, { ko: e.target.value })} maxLength={200} />
+                      <TextField.Root size="1" placeholder="English title (e.g. Collab trailer)" aria-label={`영상 ${i + 1} 영어 제목`} value={r.en} onChange={(e) => update(r.key, { en: e.target.value })} maxLength={200} />
+                    </Flex>
+                  </Table.Cell>
+                  <Table.Cell>
+                    <IconButton size="1" variant="ghost" color="gray" aria-label={`영상 ${i + 1} 삭제`} onClick={() => onChange(rows.filter((x) => x.key !== r.key))}>
+                      <TrashIcon />
+                    </IconButton>
+                  </Table.Cell>
+                </Table.Row>
+              );
+            })}
+          </Table.Body>
+        </Table.Root>
+      )}
+      <div>
+        <Button variant="soft" color="gray" size="2" onClick={() => onChange([...rows, blankVideo()])} disabled={rows.length >= 10}>
+          <PlusIcon /> 영상 추가
         </Button>
       </div>
     </Flex>
