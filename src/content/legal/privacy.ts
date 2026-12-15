@@ -67,7 +67,7 @@ function ko({ operator, email }: LegalContact): string {
 - **Vercel Inc.** (미국): 웹사이트 호스팅. 모든 방문의 접속 IP 주소, 요청 정보, 접속 국가가 처리되며, 로그인할 때 받은 Discord 프로필과 제보/피드백 내용이 국내 서버로 전달되는 과정에서 거쳐 갑니다. 보유 기간: Vercel의 로그 보관 정책에 따름.
 - **Cloudflare, Inc.** (미국): ① 국내 API 서버로 들어가는 통신을 중계하는 보안 터널(Cloudflare Tunnel). 회원 정보, 제보/피드백 내용, 보낸 사람의 IP 주소가 암호화된 상태로 거쳐 가며 저장되지 않습니다. ② 데이터베이스 백업 저장(Cloudflare R2). 회원 정보, 저장/팔로우 목록, 제보/피드백 내용이 매일 백업되어 30일 동안 보관됩니다. ③ 제보/피드백 폼의 자동 입력 방지(Turnstile). 브라우저/기기 정보와 접속 IP 주소가 전송됩니다.
 - **Discord Inc.** (미국): 회원 로그인(OAuth). 로그인할 때 Discord에서 위 1항의 프로필 정보를 받습니다.
-- **Google LLC** (미국): 이용 통계(Google Analytics). 쿠키, 접속 IP 주소, 브라우저/기기 정보, 방문 페이지가 전송되며, 위 2항의 기간 동안 보관됩니다.
+- **Google LLC** (미국): ① 이용 통계(Google Analytics). 쿠키, 접속 IP 주소, 브라우저/기기 정보, 방문 페이지가 전송되며, 위 2항의 기간 동안 보관됩니다. ② 콜라보 페이지의 유튜브 영상. 영상이 있는 페이지를 열면 미리보기 이미지를 YouTube에서 받으면서 접속 IP 주소와 브라우저 정보가 전송되고, 재생을 누르면 개인정보 보호 모드(youtube-nocookie.com) 플레이어가 열려 YouTube가 시청 정보를 처리합니다. 보유 기간: Google의 개인정보처리방침에 따름.
 
 정보는 이용자가 서비스를 이용하는 시점(백업은 매일 1회)에 네트워크를 통해 암호화되어 전송됩니다. 국외 이전을 원하지 않으면 Discord 로그인과 제보/피드백 기능을 쓰지 않거나, 아래 6항의 방법으로 통계 수집을 거부할 수 있습니다. 다만 호스팅은 서비스 제공에 꼭 필요해 거부할 수 없습니다.
 
@@ -84,6 +84,7 @@ function ko({ operator, email }: LegalContact): string {
 - \`NEXT_LOCALE\`: 고른 언어 기억
 - \`_ga\`, \`_ga_*\`: Google Analytics 이용 통계
 - Cloudflare Turnstile이 제보/피드백 폼에서 자동 입력 방지를 위해 쓰는 쿠키
+- 콜라보 페이지에서 유튜브 영상을 재생하면 YouTube가 플레이어에서 쓰는 쿠키와 저장소(재생 전에는 쓰지 않음)
 
 브라우저 설정에서 쿠키 저장을 거부하거나 지울 수 있습니다. 이 경우 로그인 같은 일부 기능을 쓸 수 없습니다. Google Analytics 수집만 거부하려면 [Google 애널리틱스 차단 브라우저 부가기능](https://tools.google.com/dlpage/gaoptout)을 쓸 수 있습니다.
 
@@ -185,7 +186,7 @@ The database and API server that store member information, submissions and feedb
 - **Vercel Inc.** (USA): website hosting. Every visit’s IP address, request details and country are processed, and the Discord profile received at sign-in and your submissions and feedback pass through it on their way to our server in Korea. Retention: per Vercel’s log retention.
 - **Cloudflare, Inc.** (USA): (1) a secure tunnel (Cloudflare Tunnel) that carries traffic to our API server in Korea; member information, submissions, feedback and senders’ IP addresses pass through it encrypted and are not stored. (2) Database backup storage (Cloudflare R2); member information, saves, follows, submissions and feedback are backed up daily and kept for 30 days. (3) Bot protection on the submission and feedback forms (Turnstile); browser and device information and your IP address are sent.
 - **Discord Inc.** (USA): member sign-in (OAuth). We receive the profile information in section 1 from Discord when you sign in.
-- **Google LLC** (USA): usage statistics (Google Analytics). Cookies, IP address, browser and device information and pages visited are sent and kept for the periods in section 2.
+- **Google LLC** (USA): (1) usage statistics (Google Analytics). Cookies, IP address, browser and device information and pages visited are sent and kept for the periods in section 2. (2) YouTube videos on collab pages. Opening a page with a video loads its preview image from YouTube, which sends your IP address and browser information; pressing play opens YouTube’s privacy-enhanced (youtube-nocookie.com) player, and YouTube processes what you watch. Retention: per Google’s privacy policy.
 
 Information is transferred encrypted over the network at the moment you use the Service (backups once a day). If you don’t want it transferred, you can avoid Discord sign-in, submissions and feedback, or opt out of statistics as described in section 6. Hosting is essential to providing the Service and can’t be opted out of.
 
@@ -202,6 +203,7 @@ We use the following cookies.
 - \`NEXT_LOCALE\`: remembers your language
 - \`_ga\`, \`_ga_*\`: Google Analytics usage statistics
 - Cookies Cloudflare Turnstile uses for bot protection on the submission and feedback forms
+- Cookies and storage YouTube’s player uses once you play a video on a collab page (none before you press play)
 
 You can block or delete cookies in your browser settings; some features, such as signing in, won’t work without them. To opt out of Google Analytics only, use the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout).
 

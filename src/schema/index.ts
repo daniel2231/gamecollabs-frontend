@@ -120,6 +120,13 @@ export const venueSchema = z.object({
 });
 export type Venue = z.infer<typeof venueSchema>;
 
+/** 공식 유튜브 영상(공개 응답). 제목은 요청 언어, 없으면 null */
+export const videoSchema = z.object({
+  youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  title: z.string().nullable(),
+});
+export type Video = z.infer<typeof videoSchema>;
+
 export const coverSchema = z.object({
   url: z.string(),
   originalUrl: z.string().nullable(),
@@ -165,6 +172,7 @@ export const collabDetailSchema = collabSummarySchema.extend({
   companies: z.array(companyRefSchema),
   sources: z.array(sourceSchema),
   venues: z.array(venueSchema),
+  videos: z.array(videoSchema),
   related: z.array(
     collabSummarySchema.extend({ relation: z.enum(['same_host', 'same_partner']) }),
   ),
@@ -342,6 +350,18 @@ export const adminVenueSchema = z.object({
 });
 export type AdminVenue = z.infer<typeof adminVenueSchema>;
 
+/** 관리자 영상 입력. 백엔드 VideoInput과 같은 규칙(영상 ID, 제목은 한·영 모두 쓰거나 비움) */
+export const adminVideoSchema = z.object({
+  youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/, '유튜브 영상 링크'),
+  title: z
+    .object({
+      ko: z.string().trim().min(1, '한국어 제목 필수').max(200, '200자 이하'),
+      en: z.string().trim().min(1, '영어 제목 필수').max(200, '200자 이하'),
+    })
+    .nullable(),
+});
+export type AdminVideo = z.infer<typeof adminVideoSchema>;
+
 /** 관리자 편집 폼 = PATCH /v1/admin/collabs/:id 본문 */
 export const collabInputSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug는 소문자/숫자/하이픈만'),
@@ -361,6 +381,12 @@ export const collabInputSchema = z.object({
   cover: adminCoverSchema.nullable().optional(),
   /** 오프라인 콜라보 장소. undefined면 본문에서 뺀다(백엔드가 관리자 응답에 주지 않아 현재 값을 모를 때) */
   venues: z.array(adminVenueSchema).max(20, '20곳 이하').optional(),
+  /** 공식 유튜브 영상(표시 순서). undefined면 본문에서 뺀다(백엔드가 관리자 응답에 주지 않아 현재 값을 모를 때) */
+  videos: z
+    .array(adminVideoSchema)
+    .max(10, '10개 이하')
+    .refine((v) => new Set(v.map((x) => x.youtubeId)).size === v.length, '같은 영상이 두 번 들어 있습니다')
+    .optional(),
   /**
    * 콜라보 내용(아이템·스킨·이벤트 등)이 아직 발표되지 않음. 켜 두면 후속 확인 대상이 된다.
    * undefined면 본문에서 뺀다(백엔드가 관리자 응답에 주지 않아 현재 값을 모를 때)

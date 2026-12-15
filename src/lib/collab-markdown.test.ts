@@ -29,6 +29,7 @@ const collab = {
     { url: 'https://example.com/news', title: 'Announcement [JP]', publisher: 'Bandai Namco', type: 'official', isPrimary: true, accessedAt: '2026-09-21' },
   ],
   venues: [],
+  videos: [],
   related: [],
   updatedAt: '2026-09-22T10:00:00Z',
 } as unknown as CollabDetail;
@@ -49,6 +50,7 @@ const text: CollabMarkdownText = {
     platform: 'Platform',
     type: 'Type',
     venues: 'Venues',
+    videos: 'Videos',
     parties: 'Properties involved',
     companies: 'Companies involved',
     sources: 'Sources',
@@ -91,9 +93,16 @@ describe('collabMarkdown', () => {
 
   it('빈 섹션은 넣지 않고 줄바꿈 하나로 끝난다', () => {
     expect(md).not.toContain('## Venues');
+    expect(md).not.toContain('## Videos');
     expect(md).not.toContain('## Related collabs');
     expect(md.endsWith('\n')).toBe(true);
     expect(md.endsWith('\n\n')).toBe(false);
+  });
+
+  it('영상은 유튜브 주소로 잇고, 제목이 없으면 콜라보 제목을 쓴다', () => {
+    const withVideos = { ...collab, videos: [{ youtubeId: 'dQw4w9WgXcQ', title: 'Collab trailer' }, { youtubeId: '9bZkp7q19f0', title: null }] } as CollabDetail;
+    const out = collabMarkdown(withVideos, { base: 'https://x.test', locale: 'en', text });
+    expect(out).toContain('## Videos\n\n- [Collab trailer](https://www.youtube.com/watch?v=dQw4w9WgXcQ)\n- [Taiko no Tatsujin × Jagariko](https://www.youtube.com/watch?v=9bZkp7q19f0)\n');
   });
 
   it('관련 콜라보는 마크다운 사본으로 잇는다', () => {

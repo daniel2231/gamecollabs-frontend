@@ -32,6 +32,7 @@ import type {
   TermRef,
   UploadedMedia,
 } from '@/schema';
+import { isYoutubeId } from '@/lib/youtube';
 import { TAXONOMIES } from '@/schema';
 import type { EntityInput, QueueFilter, QueueResponse, SitemapData, TermInput } from './types';
 
@@ -114,6 +115,8 @@ export type BeDetail = BeCard & {
   }[];
   /** 오프라인 콜라보 장소(이전 백엔드는 주지 않는다) */
   venues?: { name: string | null; address: string | null; url: string | null }[];
+  /** 공식 유튜브 영상(이전 백엔드는 주지 않는다) */
+  videos?: { youtubeId: string; title: string | null }[];
   related: BeCard[];
   updatedAt: string | null;
 };
@@ -196,6 +199,8 @@ export type BeAdminCollab = {
   period: BeStoredPeriod;
   sources: (BeDetail['sources'][number] & { httpStatus: number | null })[];
   venues?: { name: { ko: string | null; en: string | null }; address: string | null; url: string | null }[];
+  /** 공식 유튜브 영상. 영상 기능 이전 문서와 백엔드는 주지 않는다 */
+  videos?: { youtubeId: string; title: { ko: string | null; en: string | null } | null }[];
   /** 내용 미정. 이 기능 이전 백엔드는 주지 않는다 */
   contentTba?: boolean;
   origin: {
@@ -437,6 +442,7 @@ export function toDetail(d: BeDetail): CollabDetail {
         lastCheckedAt: s.lastCheckedAt,
       })),
     venues: (d.venues ?? []).flatMap((v) => (v.name ? [{ name: v.name, address: v.address, url: v.url }] : [])),
+    videos: (d.videos ?? []).flatMap((v) => (isYoutubeId(v.youtubeId) ? [{ youtubeId: v.youtubeId, title: v.title || null }] : [])),
     related: d.related.map((r) => ({
       ...toSummary(r),
       relation: r.parties.some((p) => p.role === 'host' && p.id && hosts.has(p.id)) ? ('same_host' as const) : ('same_partner' as const),
@@ -652,6 +658,9 @@ export function toAdminCollab(c: BeAdminCollab, duplicates: BeDuplicate[], media
     // 필드가 없으면 undefined로 남겨, 저장할 때 커버를 건드리지 않게 한다
     cover: c.cover === undefined ? undefined : c.cover && toAdminCover(c.cover, mediaBase),
     venues: c.venues?.map((v) => ({ name: { ko: v.name.ko ?? '', en: v.name.en ?? '' }, address: v.address, url: v.url })),
+    // 영상 기능 이전에 만든 문서는 필드가 없을 뿐 영상이 없는 것이다. 이 백엔드가 영상을 아는지는 저장 응답으로 알 수 없으므로
+    // 없으면 undefined로 두고, 편집기는 사람이 영상을 넣었을 때만 보낸다
+    videos: c.videos?.map((v) => ({ youtubeId: v.youtubeId, title: v.title?.ko && v.title.en ? { ko: v.title.ko, en: v.title.en } : null })),
     contentTba: c.contentTba,
     // 기능 이전 문서는 필드가 없거나 비어 있다
     followUp: c.followUp ? toFollowUpState(c.followUp) : undefined,
@@ -820,6 +829,7 @@ export function toCollabBody(input: CollabInput, existing?: BeAdminCollab['parti
     // 커버를 건드리지 않았으면 필드를 보내지 않는다(PATCH는 보낸 최상위 필드만 바꾼다)
     ...(input.cover === undefined ? {} : { cover: toCoverBody(input.cover) }),
     ...(input.venues === undefined ? {} : { venues: input.venues }),
+    ...(input.videos === undefined ? {} : { videos: input.videos }),
     ...(input.contentTba === undefined ? {} : { contentTba: input.contentTba }),
   };
 }

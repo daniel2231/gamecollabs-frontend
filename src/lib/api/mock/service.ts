@@ -265,6 +265,7 @@ export const mockPublicApi: PublicApi = {
       }),
       sources: [...c.sources].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary)),
       venues: (c.venues ?? []).map((v) => ({ name: locale === 'en' ? v.name.en : v.name.ko, address: v.address, url: v.url })),
+      videos: (c.videos ?? []).map((v) => ({ youtubeId: v.youtubeId, title: v.title ? (locale === 'en' ? v.title.en : v.title.ko) : null })),
       related,
       updatedAt: c.updatedAt,
     };
@@ -725,6 +726,7 @@ function toAdmin(c: DbCollab): AdminCollab {
     sourceStatus: c.sources.map((s) => ({ url: s.url, httpStatus: s.httpStatus ?? null })),
     cover: c.cover ?? null,
     venues: c.venues ?? [],
+    videos: c.videos ?? [],
     contentTba: c.contentTba ?? false,
     duplicates: findDuplicates(c),
     followUp: followUpOf(c),
@@ -947,6 +949,7 @@ export const mockAdminApi: AdminApi = {
       period: input.period,
       ...(input.cover === undefined ? {} : { cover: input.cover }),
       ...(input.venues === undefined ? {} : { venues: input.venues }),
+      ...(input.videos === undefined ? {} : { videos: input.videos }),
       ...(input.contentTba === undefined ? {} : { contentTba: input.contentTba }),
       sources: input.sources.map((s) => ({
         lastCheckedAt: null,

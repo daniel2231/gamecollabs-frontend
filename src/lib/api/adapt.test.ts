@@ -275,6 +275,39 @@ describe('venues', () => {
   });
 });
 
+describe('videos', () => {
+  const base = { ...card, summary: '', note: null, companies: [], sources: [], related: [], updatedAt: null } as A.BeDetail;
+
+  it('공개 상세: 영상이 없으면 빈 배열, ID가 아닌 값은 버린다', () => {
+    expect(A.toDetail(base).videos).toEqual([]);
+    expect(
+      A.toDetail({ ...base, videos: [{ youtubeId: 'dQw4w9WgXcQ', title: '콜라보 PV' }, { youtubeId: 'bad', title: null }, { youtubeId: '9bZkp7q19f0', title: '' }] }).videos,
+    ).toEqual([
+      { youtubeId: 'dQw4w9WgXcQ', title: '콜라보 PV' },
+      { youtubeId: '9bZkp7q19f0', title: null },
+    ]);
+  });
+
+  it('관리자 저장: videos를 정했을 때만 본문에 넣는다', () => {
+    const input = {
+      slug: 'a',
+      i18n: { ko: { title: 't', summary: 's', note: '' }, en: { title: 't', summary: 's', note: '' } },
+      parties: [],
+      companies: [],
+      category: null,
+      regions: [],
+      platforms: [],
+      collabTypes: [],
+      period: { start: null, end: null, precision: 'unknown', endKind: 'tba' },
+      sources: [],
+    } satisfies CollabInput;
+    expect(A.toCollabBody(input)).not.toHaveProperty('videos');
+    const videos = [{ youtubeId: 'dQw4w9WgXcQ', title: { ko: 'PV', en: 'Trailer' } }];
+    expect(A.toCollabBody({ ...input, videos }).videos).toEqual(videos);
+    expect(A.toCollabBody({ ...input, videos: [] }).videos).toEqual([]);
+  });
+});
+
 describe('후속 확인 변환', () => {
   const proposal: A.BeFollowUpProposal = {
     changes: { period: { start: '2026-11', endKind: 'tba' }, i18n: { ko: { title: '가 × 나', summary: '요약' }, en: { title: 'A x B', summary: 'Summary' } } },

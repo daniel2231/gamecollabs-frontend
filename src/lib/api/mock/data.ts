@@ -4,7 +4,7 @@
  * 실제 이름은 PRD에 나온 콜라보(태고의 달인 × 자가리코, 진격의 거인 × Blood Strike / WePlay)만 사용했다.
  * 확인되지 않은 날짜·분류·출처는 비워 두거나 example.com 자리표시자로 두었다. 실제 데이터로 쓰지 말 것.
  */
-import type { AdminChangelogEntry, AdminCover, AdminVenue, CollabStatus, CompanyRole, FollowUpApplied, FollowUpProposal, Origin, Period, Source, TaxonomyTerm } from '@/schema';
+import type { AdminChangelogEntry, AdminCover, AdminVenue, AdminVideo, CollabStatus, CompanyRole, FollowUpApplied, FollowUpProposal, Origin, Period, Source, TaxonomyTerm } from '@/schema';
 
 type TermSeed = [key: string, ko: string, en: string, legacy?: string[]];
 
@@ -111,6 +111,7 @@ export type DbCollab = {
   /** 관리자 편집기에서 올린 커버(목 모드: url이 data: 주소) */
   cover?: AdminCover | null;
   venues?: AdminVenue[];
+  videos?: AdminVideo[];
   /** 콜라보 내용 미발표 */
   contentTba?: boolean;
   /** 후속 확인 기록. 사유는 기간·contentTba에서 계산하므로 저장하지 않는다. 없으면 만든 날부터 날짜 기준 일정(lib/followup.ts nextCheckAt)으로 첫 확인 */
