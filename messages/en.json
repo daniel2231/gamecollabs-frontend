@@ -168,6 +168,7 @@
     "summary": "Summary",
     "venues": "Venues",
     "videos": "Videos",
+    "gallery": {"label": "Media", "previous": "Previous", "next": "Next", "show": "Show item {n}"},
     "playVideo": "Play video",
     "watchOnYoutube": "Watch on YouTube",
     "summaryEmpty": "No summary yet.",

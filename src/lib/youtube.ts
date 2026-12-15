@@ -38,10 +38,18 @@ export function youtubeIdOf(input: string): string | null {
 export const youtubeWatchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 /**
- * 페이지에 넣는 플레이어. 개인정보 보호 모드(youtube-nocookie.com)라 재생 전에는 유튜브 쿠키를 두지 않는다.
- * 누른 뒤에만 불러오므로 바로 재생하고, 끝난 뒤 추천은 같은 채널 영상으로 한정한다(rel=0)
+ * 페이지에 넣는 플레이어(개인정보 보호 모드, youtube-nocookie.com). 재생을 누른 뒤에만 만들므로 바로 재생하고,
+ * 끝난 뒤 추천은 같은 채널 영상으로 한정한다(rel=0)
  */
-export const youtubeEmbedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+export function youtubeEmbedUrl(id: string, { origin }: { origin?: string } = {}) {
+  const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1' });
+  // 재생 끝을 알려면 IFrame API(enablejsapi, origin)가 필요하다
+  if (origin) {
+    params.set('enablejsapi', '1');
+    params.set('origin', origin);
+  }
+  return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
+}
 
 /** 재생 전 미리보기 이미지(480×360, 모든 영상에 있다) */
 export const youtubeThumbnailUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;

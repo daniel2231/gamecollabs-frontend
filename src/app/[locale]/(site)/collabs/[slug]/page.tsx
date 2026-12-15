@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PhaseBadge } from '@/components/collab/PhaseBadge';
-import { YouTubeEmbed } from '@/components/collab/YouTubeEmbed';
+import { MediaGallery } from '@/components/collab/MediaGallery';
 import { BookmarkButton } from '@/components/member/BookmarkButton';
 import { ReportDialog } from '@/components/report/ReportDialog';
 import { Breadcrumb } from '@/components/site/Breadcrumb';
@@ -20,7 +20,6 @@ import { LIST_PATH } from '@/lib/filters';
 import { landingPath } from '@/lib/landing';
 import { alternatesFor, clampDescription, collabSearchTitle, openGraphFor } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
-import { youtubeWatchUrl } from '@/lib/youtube';
 import type { CollabDetail, FacetParam, TermRef } from '@/schema';
 
 type Props = PageProps<'/[locale]/collabs/[slug]'>;
@@ -109,6 +108,33 @@ export default async function CollabDetailPage({ params }: Props) {
     breadcrumbJsonLd([{ name: navLabel, url: `${base}/${locale}${LIST_PATH}` }, { name: collab.title }]),
   ];
 
+  // 커버 이미지와 출처 표기. 갤러리 안에서는 첫 장이 아니므로 바로 받지 않는다(eager=false)
+  const coverImage = (cover: NonNullable<CollabDetail['cover']>, eager: boolean) => (
+    <CoverImage
+      src={cover.url}
+      alt={cover.alt}
+      width={cover.width}
+      height={cover.height}
+      sizes="(max-width: 960px) 100vw, 800px"
+      eager={eager}
+      style={eager ? { width: '100%', height: 'auto', border: '1px solid var(--ct-line)' } : undefined}
+    />
+  );
+  const coverCredit = (cover: NonNullable<CollabDetail['cover']>) =>
+    cover.credit ? (
+      <Text as="p" size="1" color="gray" mt="2">
+        {t('coverCredit', { credit: cover.credit })}
+        {cover.originalUrl && (
+          <>
+            {' / '}
+            <RadixLink href={cover.originalUrl} target="_blank" rel="noopener noreferrer" color="gray">
+              ↗
+            </RadixLink>
+          </>
+        )}
+      </Text>
+    ) : undefined;
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -136,31 +162,32 @@ export default async function CollabDetailPage({ params }: Props) {
                 </Flex>
               </header>
 
-              {collab.cover && (
-                <figure style={{ margin: 0 }}>
-                  <CoverImage
-                    src={collab.cover.url}
-                    alt={collab.cover.alt}
-                    width={collab.cover.width}
-                    height={collab.cover.height}
-                    sizes="(max-width: 960px) 100vw, 800px"
-                    eager
-                    style={{ width: '100%', height: 'auto', border: '1px solid var(--ct-line)' }}
-                  />
-                  {collab.cover.credit && (
-                    <Text as="p" size="1" color="gray" mt="2">
-                      {t('coverCredit', { credit: collab.cover.credit })}
-                      {collab.cover.originalUrl && (
-                        <>
-                          {' / '}
-                          <RadixLink href={collab.cover.originalUrl} target="_blank" rel="noopener noreferrer" color="gray">
-                            ↗
-                          </RadixLink>
-                        </>
-                      )}
-                    </Text>
-                  )}
-                </figure>
+              {/* 영상이 있으면 스팀 상점 페이지처럼 영상(먼저) → 커버 이미지 갤러리. 없으면 커버만 */}
+              {collab.videos.length > 0 ? (
+                <MediaGallery
+                  slides={[
+                    ...collab.videos.map((v) => ({ kind: 'video' as const, youtubeId: v.youtubeId, title: v.title ?? collab.title })),
+                    ...(collab.cover
+                      ? [{ kind: 'image' as const, image: coverImage(collab.cover, false), thumbnail: collab.cover.url, alt: collab.cover.alt, caption: coverCredit(collab.cover) }]
+                      : []),
+                  ]}
+                  labels={{
+                    gallery: t('gallery.label'),
+                    previous: t('gallery.previous'),
+                    next: t('gallery.next'),
+                    // 함수는 클라이언트 컴포넌트로 넘길 수 없어 자리표시자를 남긴 문구를 넘긴다
+                    show: t('gallery.show', { n: '{n}' }),
+                    playVideo: t('playVideo'),
+                    watchOnYoutube: t('watchOnYoutube'),
+                  }}
+                />
+              ) : (
+                collab.cover && (
+                  <figure style={{ margin: 0 }}>
+                    {coverImage(collab.cover, true)}
+                    {coverCredit(collab.cover)}
+                  </figure>
+                )
               )}
 
               {/* 시작·종료·상태는 정의 목록으로 둔다. 날짜는 <time>에 기계가 읽는 값을 함께 넣는다 */}
@@ -221,30 +248,6 @@ export default async function CollabDetailPage({ params }: Props) {
                   </Text>
                 )}
               </Section>
-
-              {collab.videos.length > 0 && (
-                <Section title={t('videos')}>
-                  <Flex direction="column" gap="5">
-                    {collab.videos.map((v) => (
-                      <figure key={v.youtubeId} style={{ margin: 0 }}>
-                        <YouTubeEmbed id={v.youtubeId} title={v.title ?? collab.title} playLabel={t('playVideo')} />
-                        <Flex justify="between" align="baseline" gap="3" wrap="wrap" mt="2">
-                          {v.title ? (
-                            <Text size="2" weight="medium" asChild>
-                              <figcaption>{v.title}</figcaption>
-                            </Text>
-                          ) : (
-                            <span />
-                          )}
-                          <RadixLink href={youtubeWatchUrl(v.youtubeId)} target="_blank" rel="noopener noreferrer" size="1" color="gray">
-                            {t('watchOnYoutube')} ↗
-                          </RadixLink>
-                        </Flex>
-                      </figure>
-                    ))}
-                  </Flex>
-                </Section>
-              )}
 
               {collab.venues.length > 0 && (
                 <Section title={t('venues')}>
